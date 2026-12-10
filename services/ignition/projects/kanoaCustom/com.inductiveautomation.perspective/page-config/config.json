@@ -37,6 +37,10 @@
       },
       "title": "",
       "viewPath": "kanoa/core/dbp/dashboards/dashboardViewer"
+    },
+    "/test": {
+      "title": "test",
+      "viewPath": "views/test2"
     }
   },
   "sharedDocks": {

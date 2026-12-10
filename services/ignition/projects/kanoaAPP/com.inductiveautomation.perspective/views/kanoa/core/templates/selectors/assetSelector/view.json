@@ -1,57 +1,13 @@
 {
   "custom": {
-    "assetInfo": {
-      "assetGroupColor": null,
-      "assetGroupId": null,
-      "assetGroupName": null,
-      "assetId": null,
-      "assetName": null,
-      "assetPath": null,
-      "assetTypeId": null,
-      "assetTypeName": null,
-      "assetTypePath": null,
-      "displayPath": null,
-      "enabled": null,
-      "iconPath": null,
-      "mobile": null,
-      "oeeEnabled": null,
-      "parentId": null,
-      "path": null,
-      "processTypeId": null,
-      "processTypeName": null,
-      "sortOrder": null,
-      "tagPath": null,
-      "timeZone": null
-    },
-    "assetPath": null,
-    "selectorId": "6cc217e6-73e7-4182-a67d-9e4903d3e440"
+    "assetInfo": {},
+    "assetPath": "Training Plant\\Receiving\\TRUCK01",
+    "selectorId": "d59ded34-41b6-4033-ac9a-daeeac1cfa0b"
   },
   "params": {
-    "assetInfo": {
-      "assetGroupColor": null,
-      "assetGroupId": null,
-      "assetGroupName": null,
-      "assetId": null,
-      "assetName": null,
-      "assetPath": null,
-      "assetTypeId": null,
-      "assetTypeName": null,
-      "assetTypePath": null,
-      "displayPath": null,
-      "enabled": null,
-      "iconPath": null,
-      "mobile": null,
-      "oeeEnabled": null,
-      "parentId": null,
-      "path": null,
-      "processTypeId": null,
-      "processTypeName": null,
-      "sortOrder": null,
-      "tagPath": null,
-      "timeZone": null
-    },
+    "assetInfo": {},
     "value": {
-      "assetPath": null,
+      "assetPath": "Training Plant\\Receiving\\TRUCK01",
       "options": {
         "dragDrop": false,
         "expand": false,

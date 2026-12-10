@@ -8,10 +8,10 @@
     "thumbnail.png"
   ],
   "attributes": {
+    "lastModificationSignature": "0fd9c726298c292471b07139aab9753cd3844a8e8897a4f7d1e4776a9791a8d1",
     "lastModification": {
-      "actor": "external",
-      "timestamp": "2026-10-07T14:59:53Z"
-    },
-    "lastModificationSignature": "9f3842122bbf0b55f1661081e2ae31c116758625ce7141f01428e8bbe7dc8a47"
+      "actor": "admin",
+      "timestamp": "2026-12-10T07:44:16Z"
+    }
   }
 }

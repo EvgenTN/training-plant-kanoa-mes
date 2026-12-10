@@ -1,11 +1,34 @@
 {
   "custom": {
-    "data": {
-      "kpis": {}
-    },
+    "data": {},
     "filters": {
+      "assetId": null,
       "assetPath": null,
-      "showAssetPath": true
+      "dateRange": {
+        "endDate": {
+          "$": [
+            "ts",
+            192,
+            1785080201287
+          ],
+          "$ts": 1785135600000
+        },
+        "selectedRange": "Today",
+        "startDate": {
+          "$": [
+            "ts",
+            192,
+            1785080201287
+          ],
+          "$ts": 1785049200000
+        }
+      },
+      "showAssetPath": true,
+      "woInfo": {
+        "product": null,
+        "scheduleId": null,
+        "woId": null
+      }
     }
   },
   "params": {
@@ -15,29 +38,6 @@
     }
   },
   "propConfig": {
-    "custom.filters": {
-      "binding": {
-        "config": {
-          "struct": {
-            "viewParams": "{view.params.value}"
-          },
-          "waitOnAll": true
-        },
-        "overlayOptOut": true,
-        "transforms": [
-          {
-            "code": "\n\tfilters = system.kanoa.dashboard.getWidgetFilters(self.page.props.pageId, value['viewParams'], self.session.custom.kanoa, self.session.props.device.timezone.id)\n\tif value['viewParams'].has_key('assetPath') and value['viewParams']['assetPath']: filters['assetPath'] = value['viewParams']['assetPath']\n\tif not filters.has_key('showAssetPath'): filters['showAssetPath'] = True\n\treturn filters",
-            "type": "script"
-          }
-        ],
-        "type": "expr-struct"
-      },
-      "persistent": true
-    },
-    "params.value": {
-      "paramDirection": "input",
-      "persistent": true
-    },
     "custom.data": {
       "persistent": true
     },
@@ -49,12 +49,35 @@
         "overlayOptOut": true,
         "transforms": [
           {
-            "code": "\n\tif not (value.has_key('assetPath') and value['assetPath']):\n\t\treturn {'totalParts': 0, 'totalUnits': 0, 'belowReorder': 0, 'belowSafety': 0}\n\n\tstockRows = system.kanoa.utilities.convertDatasetToJSON(system.kanoa.inventory.getPartInventoryStock({'inventoryAssetPath': value['assetPath']}))\n\n\treturn {\n\t\t'totalParts': len(stockRows),\n\t\t'totalUnits': sum(row['quantityOnHand'] or 0 for row in stockRows),\n\t\t'belowReorder': sum(1 for row in stockRows if row['isBelowReorderThreshold'] and not row['isBelowSafetyStock']),\n\t\t'belowSafety': sum(1 for row in stockRows if row['isBelowSafetyStock'])\n\t}",
+            "code": "\n\tif not (value.has_key(\u0027assetPath\u0027) and value[\u0027assetPath\u0027]):\n\t\treturn {\u0027totalParts\u0027: 0, \u0027totalUnits\u0027: 0, \u0027belowReorder\u0027: 0, \u0027belowSafety\u0027: 0}\n\n\tstockRows \u003d system.kanoa.utilities.convertDatasetToJSON(system.kanoa.inventory.getPartInventoryStock({\u0027inventoryAssetPath\u0027: value[\u0027assetPath\u0027]}))\n\n\treturn {\n\t\t\u0027totalParts\u0027: len(stockRows),\n\t\t\u0027totalUnits\u0027: sum(row[\u0027quantityOnHand\u0027] or 0 for row in stockRows),\n\t\t\u0027belowReorder\u0027: sum(1 for row in stockRows if row[\u0027isBelowReorderThreshold\u0027] and not row[\u0027isBelowSafetyStock\u0027]),\n\t\t\u0027belowSafety\u0027: sum(1 for row in stockRows if row[\u0027isBelowSafetyStock\u0027])\n\t}",
             "type": "script"
           }
         ],
         "type": "property"
       }
+    },
+    "custom.filters": {
+      "binding": {
+        "config": {
+          "struct": {
+            "viewParams": "{view.params.value}"
+          },
+          "waitOnAll": true
+        },
+        "overlayOptOut": true,
+        "transforms": [
+          {
+            "code": "\n\tfilters \u003d system.kanoa.dashboard.getWidgetFilters(self.page.props.pageId, value[\u0027viewParams\u0027], self.session.custom.kanoa, self.session.props.device.timezone.id)\n\tif value[\u0027viewParams\u0027].has_key(\u0027assetPath\u0027) and value[\u0027viewParams\u0027][\u0027assetPath\u0027]: filters[\u0027assetPath\u0027] \u003d value[\u0027viewParams\u0027][\u0027assetPath\u0027]\n\tif not filters.has_key(\u0027showAssetPath\u0027): filters[\u0027showAssetPath\u0027] \u003d True\n\treturn filters",
+            "type": "script"
+          }
+        ],
+        "type": "expr-struct"
+      },
+      "persistent": true
+    },
+    "params.value": {
+      "paramDirection": "input",
+      "persistent": true
     }
   },
   "props": {
@@ -64,36 +87,42 @@
     }
   },
   "root": {
-    "type": "ia.container.flex",
-    "meta": {
-      "domId": "root",
-      "name": "root"
-    },
-    "props": {
-      "direction": "column",
-      "style": {
-        "backgroundColor": "--kcSurface",
-        "classes": "kanoa/font/default",
-        "overflow": "hidden",
-        "padding": "8px",
-        "gap": "8px"
-      }
-    },
     "children": [
       {
-        "type": "ia.container.flex",
+        "children": [
+          {
+            "meta": {
+              "domId": "lblTitle",
+              "name": "lblTitle"
+            },
+            "propConfig": {
+              "props.text": {
+                "binding": {
+                  "config": {
+                    "path": "view.custom.filters"
+                  },
+                  "overlayOptOut": true,
+                  "transforms": [
+                    {
+                      "code": "\n\treturn \u0027Inventory Snapshot - %s\u0027 % (system.kanoa.utilities.formatPath(value[\u0027assetPath\u0027], {}))",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "textStyle": {
+                "classes": "kanoa/font/labelLarge"
+              }
+            },
+            "type": "ia.display.label"
+          }
+        ],
         "meta": {
           "domId": "flxHeader",
           "name": "flxHeader"
-        },
-        "props": {
-          "alignItems": "center",
-          "justify": "flex-start",
-          "style": {
-            "gap": "8px",
-            "overflow": "hidden",
-            "padding": "4px"
-          }
         },
         "propConfig": {
           "position.display": {
@@ -106,88 +135,24 @@
             }
           }
         },
-        "children": [
-          {
-            "type": "ia.display.label",
-            "meta": {
-              "domId": "lblTitle",
-              "name": "lblTitle"
-            },
-            "props": {
-              "textStyle": {
-                "classes": "kanoa/font/labelLarge"
-              }
-            },
-            "propConfig": {
-              "props.text": {
-                "binding": {
-                  "config": {
-                    "path": "view.custom.filters"
-                  },
-                  "overlayOptOut": true,
-                  "transforms": [
-                    {
-                      "code": "\n\treturn 'Inventory Snapshot - %s' % (system.kanoa.utilities.formatPath(value['assetPath'], {}))",
-                      "type": "script"
-                    }
-                  ],
-                  "type": "property"
-                }
-              }
-            }
+        "props": {
+          "alignItems": "center",
+          "style": {
+            "gap": "8px",
+            "overflow": "hidden",
+            "padding": "4px"
           }
-        ]
+        },
+        "type": "ia.container.flex"
       },
       {
-        "type": "ia.container.flex",
-        "meta": {
-          "domId": "flxTiles",
-          "name": "flxTiles"
-        },
-        "position": {
-          "grow": 1
-        },
-        "props": {
-          "style": {
-            "gap": "10px"
-          }
-        },
         "children": [
           {
-            "type": "ia.container.flex",
-            "meta": {
-              "domId": "tileParts",
-              "name": "tileParts"
-            },
-            "position": {
-              "grow": 1,
-              "basis": "0px"
-            },
-            "props": {
-              "direction": "column",
-              "style": {
-                "backgroundColor": "--kcSurface",
-                "classes": "kanoa/border",
-                "borderRadius": 10,
-                "boxShadow": "0 2px 8px rgba(0,36,60,0.14), 0 1px 2px rgba(0,36,60,0.08)",
-                "padding": "12px",
-                "gap": "2px"
-              }
-            },
             "children": [
               {
-                "type": "ia.display.label",
                 "meta": {
                   "domId": "tilePartsValue",
                   "name": "tilePartsValue"
-                },
-                "props": {
-                  "style": {
-                    "fontFamily": "Roboto",
-                    "fontWeight": 700,
-                    "fontSize": "28px",
-                    "lineHeight": "1"
-                  }
                 },
                 "propConfig": {
                   "props.text": {
@@ -205,61 +170,61 @@
                       "type": "property"
                     }
                   }
-                }
+                },
+                "props": {
+                  "style": {
+                    "fontFamily": "Roboto",
+                    "fontSize": "28px",
+                    "fontWeight": 700,
+                    "lineHeight": "1"
+                  }
+                },
+                "type": "ia.display.label"
               },
               {
-                "type": "ia.display.label",
                 "meta": {
                   "domId": "tilePartsCaption",
                   "name": "tilePartsCaption"
                 },
                 "props": {
-                  "text": "Total Parts",
                   "style": {
                     "classes": "kanoa/font/labelSmall",
                     "color": "--kcGray-60",
-                    "textTransform": "uppercase",
-                    "letterSpacing": "0.03em"
-                  }
-                }
+                    "letterSpacing": "0.03em",
+                    "textTransform": "uppercase"
+                  },
+                  "text": "Total Parts"
+                },
+                "type": "ia.display.label"
               }
-            ]
-          },
-          {
-            "type": "ia.container.flex",
+            ],
             "meta": {
-              "domId": "tileUnits",
-              "name": "tileUnits"
+              "domId": "tileParts",
+              "name": "tileParts"
             },
             "position": {
-              "grow": 1,
-              "basis": "0px"
+              "basis": "0px",
+              "grow": 1
             },
             "props": {
               "direction": "column",
               "style": {
                 "backgroundColor": "--kcSurface",
-                "classes": "kanoa/border",
                 "borderRadius": 10,
                 "boxShadow": "0 2px 8px rgba(0,36,60,0.14), 0 1px 2px rgba(0,36,60,0.08)",
-                "padding": "12px",
-                "gap": "2px"
+                "classes": "kanoa/border",
+                "gap": "2px",
+                "padding": "12px"
               }
             },
+            "type": "ia.container.flex"
+          },
+          {
             "children": [
               {
-                "type": "ia.display.label",
                 "meta": {
                   "domId": "tileUnitsValue",
                   "name": "tileUnitsValue"
-                },
-                "props": {
-                  "style": {
-                    "fontFamily": "Roboto",
-                    "fontWeight": 700,
-                    "fontSize": "28px",
-                    "lineHeight": "1"
-                  }
                 },
                 "propConfig": {
                   "props.text": {
@@ -277,62 +242,61 @@
                       "type": "property"
                     }
                   }
-                }
+                },
+                "props": {
+                  "style": {
+                    "fontFamily": "Roboto",
+                    "fontSize": "28px",
+                    "fontWeight": 700,
+                    "lineHeight": "1"
+                  }
+                },
+                "type": "ia.display.label"
               },
               {
-                "type": "ia.display.label",
                 "meta": {
                   "domId": "tileUnitsCaption",
                   "name": "tileUnitsCaption"
                 },
                 "props": {
-                  "text": "Units On Hand",
                   "style": {
                     "classes": "kanoa/font/labelSmall",
                     "color": "--kcGray-60",
-                    "textTransform": "uppercase",
-                    "letterSpacing": "0.03em"
-                  }
-                }
+                    "letterSpacing": "0.03em",
+                    "textTransform": "uppercase"
+                  },
+                  "text": "Units On Hand"
+                },
+                "type": "ia.display.label"
               }
-            ]
-          },
-          {
-            "type": "ia.container.flex",
+            ],
             "meta": {
-              "domId": "tileReorder",
-              "name": "tileReorder"
+              "domId": "tileUnits",
+              "name": "tileUnits"
             },
             "position": {
-              "grow": 1,
-              "basis": "0px"
+              "basis": "0px",
+              "grow": 1
             },
             "props": {
               "direction": "column",
               "style": {
                 "backgroundColor": "--kcSurface",
-                "classes": "kanoa/border",
                 "borderRadius": 10,
                 "boxShadow": "0 2px 8px rgba(0,36,60,0.14), 0 1px 2px rgba(0,36,60,0.08)",
-                "padding": "12px",
-                "gap": "2px"
+                "classes": "kanoa/border",
+                "gap": "2px",
+                "padding": "12px"
               }
             },
+            "type": "ia.container.flex"
+          },
+          {
             "children": [
               {
-                "type": "ia.display.label",
                 "meta": {
                   "domId": "tileReorderValue",
                   "name": "tileReorderValue"
-                },
-                "props": {
-                  "style": {
-                    "fontFamily": "Roboto",
-                    "fontWeight": 700,
-                    "fontSize": "28px",
-                    "lineHeight": "1",
-                    "color": "var(--kcOK)"
-                  }
                 },
                 "propConfig": {
                   "props.text": {
@@ -350,62 +314,62 @@
                       "type": "property"
                     }
                   }
-                }
+                },
+                "props": {
+                  "style": {
+                    "color": "var(--kcOK)",
+                    "fontFamily": "Roboto",
+                    "fontSize": "28px",
+                    "fontWeight": 700,
+                    "lineHeight": "1"
+                  }
+                },
+                "type": "ia.display.label"
               },
               {
-                "type": "ia.display.label",
                 "meta": {
                   "domId": "tileReorderCaption",
                   "name": "tileReorderCaption"
                 },
                 "props": {
-                  "text": "Below Reorder",
                   "style": {
                     "classes": "kanoa/font/labelSmall",
                     "color": "--kcGray-60",
-                    "textTransform": "uppercase",
-                    "letterSpacing": "0.03em"
-                  }
-                }
+                    "letterSpacing": "0.03em",
+                    "textTransform": "uppercase"
+                  },
+                  "text": "Below Reorder"
+                },
+                "type": "ia.display.label"
               }
-            ]
-          },
-          {
-            "type": "ia.container.flex",
+            ],
             "meta": {
-              "domId": "tileSafety",
-              "name": "tileSafety"
+              "domId": "tileReorder",
+              "name": "tileReorder"
             },
             "position": {
-              "grow": 1,
-              "basis": "0px"
+              "basis": "0px",
+              "grow": 1
             },
             "props": {
               "direction": "column",
               "style": {
                 "backgroundColor": "--kcSurface",
-                "classes": "kanoa/border",
                 "borderRadius": 10,
                 "boxShadow": "0 2px 8px rgba(0,36,60,0.14), 0 1px 2px rgba(0,36,60,0.08)",
-                "padding": "12px",
-                "gap": "2px"
+                "classes": "kanoa/border",
+                "gap": "2px",
+                "padding": "12px"
               }
             },
+            "type": "ia.container.flex"
+          },
+          {
             "children": [
               {
-                "type": "ia.display.label",
                 "meta": {
                   "domId": "tileSafetyValue",
                   "name": "tileSafetyValue"
-                },
-                "props": {
-                  "style": {
-                    "fontFamily": "Roboto",
-                    "fontWeight": 700,
-                    "fontSize": "28px",
-                    "lineHeight": "1",
-                    "color": "var(--kcBad)"
-                  }
                 },
                 "propConfig": {
                   "props.text": {
@@ -423,29 +387,86 @@
                       "type": "property"
                     }
                   }
-                }
+                },
+                "props": {
+                  "style": {
+                    "color": "var(--kcBad)",
+                    "fontFamily": "Roboto",
+                    "fontSize": "28px",
+                    "fontWeight": 700,
+                    "lineHeight": "1"
+                  }
+                },
+                "type": "ia.display.label"
               },
               {
-                "type": "ia.display.label",
                 "meta": {
                   "domId": "tileSafetyCaption",
                   "name": "tileSafetyCaption"
                 },
                 "props": {
-                  "text": "Below Safety Stock",
                   "style": {
                     "classes": "kanoa/font/labelSmall",
                     "color": "--kcGray-60",
-                    "textTransform": "uppercase",
-                    "letterSpacing": "0.03em"
-                  }
-                }
+                    "letterSpacing": "0.03em",
+                    "textTransform": "uppercase"
+                  },
+                  "text": "Below Safety Stock"
+                },
+                "type": "ia.display.label"
               }
-            ]
+            ],
+            "meta": {
+              "domId": "tileSafety",
+              "name": "tileSafety"
+            },
+            "position": {
+              "basis": "0px",
+              "grow": 1
+            },
+            "props": {
+              "direction": "column",
+              "style": {
+                "backgroundColor": "--kcSurface",
+                "borderRadius": 10,
+                "boxShadow": "0 2px 8px rgba(0,36,60,0.14), 0 1px 2px rgba(0,36,60,0.08)",
+                "classes": "kanoa/border",
+                "gap": "2px",
+                "padding": "12px"
+              }
+            },
+            "type": "ia.container.flex"
           }
-        ]
+        ],
+        "meta": {
+          "domId": "flxTiles",
+          "name": "flxTiles"
+        },
+        "position": {
+          "grow": 1
+        },
+        "props": {
+          "style": {
+            "gap": "10px"
+          }
+        },
+        "type": "ia.container.flex"
       }
     ],
+    "meta": {
+      "domId": "root",
+      "name": "root"
+    },
+    "props": {
+      "direction": "column",
+      "style": {
+        "backgroundColor": "--kcSurface",
+        "classes": "kanoa/font/default",
+        "gap": "8px",
+        "overflow": "hidden",
+        "padding": "8px"
+      }
+    },
     "scripts": {
       "customMethods": [],
       "extensionFunctions": null,
@@ -453,7 +474,7 @@
         {
           "messageType": "widgetAssetSelected",
           "pageScope": true,
-          "script": "\n\tassetPath = payload['selection'][0]['value']['path'] if len(payload['selection']) > 0 else None\n\n\tsystem.kanoa.utilities.storeAssetPath(self, assetPath)\n\n\treturn",
+          "script": "\n\tassetPath \u003d payload[\u0027selection\u0027][0][\u0027value\u0027][\u0027path\u0027] if len(payload[\u0027selection\u0027]) \u003e 0 else None\n\n\tsystem.kanoa.utilities.storeAssetPath(self, assetPath)\n\n\treturn",
           "sessionScope": false,
           "viewScope": false
         },
@@ -465,6 +486,7 @@
           "viewScope": false
         }
       ]
-    }
+    },
+    "type": "ia.container.flex"
   }
 }

@@ -129,7 +129,8 @@
           "name": "NumericEntryField"
         },
         "position": {
-          "basis": "150px"
+          "basis": "66.6666666%",
+          "grow": 8
         },
         "propConfig": {
           "position.display": {
@@ -139,6 +140,11 @@
               },
               "type": "property"
             }
+          }
+        },
+        "props": {
+          "style": {
+            "height": "30px"
           }
         },
         "type": "ia.input.numeric-entry-field"
