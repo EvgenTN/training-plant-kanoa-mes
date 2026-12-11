@@ -1,0 +1,7 @@
+# Baseline 2026-12-11
+6d13891e21af36bdb2e2a1308d30eed2e4cc4f518281544a8a0c8767c9da5b76  services/ignition/projects/kanoaCustomCore/com.inductiveautomation.perspective/views/components/lotOperationEditor/view.json
+4d02a78d2ec8b93753e21d36c686cc2b6572fdb188af56908e8d5a51335b82b2  services/ignition/projects/kanoaCustomCore/com.inductiveautomation.perspective/views/training/receiveMaterial/view.json
+db1424e247c2fa654466a826d3ee180726796b51a758262831c63c70154a2e44  services/ignition/projects/kanoaCustomCore/com.inductiveautomation.perspective/views/components/outputLotEventEditor/view.json
+
+roundtrip lotOperationEditor True
+roundtrip receiveMaterial True

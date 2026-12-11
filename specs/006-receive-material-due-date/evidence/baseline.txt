@@ -1,0 +1,7 @@
+# Baseline 2026-12-11
+896bba2968944d67dcdf0af3bd1edb119d3e7716c2d956708e859fbb98c12d6a  services/ignition/projects/KANOA_SCRIPTS/ignition/script-python/kanoaScripts/custom/ops/receiving/code.py
+523492f88ef212e07a7770441b6784042a46969e66d3444916858efafa8ddb2f  services/ignition/projects/kanoaCustomCore/com.inductiveautomation.perspective/views/training/receiveMaterial/view.json
+
+M  services/ignition/projects/kanoaCustomCore/com.inductiveautomation.perspective/views/training/receiveMaterial/view.json
+lblScheduleLabel "Schedule Date" null
+lblScheduleValue null "\tif value is None: return 'Unavailable'\n\ttry:\n\t\tif isinstance(value, basestring):\n\t\t\ttext = value.strip()\n\t\t\tif len(text) >= 16:\n\t\t\t\treturn '%s/%s/%s %s' % (text[5:7], text[8:10], text[0:4], text[11:16])\n\t\t\treturn text\n\t\treturn system.date.format(value, 'MM/dd/yyyy HH:mm')\n\texcept Exception:\n\t\treturn unicode(value)"
