@@ -547,6 +547,15 @@
               "overlayOptOut": true,
               "type": "property"
             }
+          },
+          "props.params.workOrderId": {
+            "binding": {
+              "config": {
+                "path": "view.custom.order.workOrderId"
+              },
+              "overlayOptOut": true,
+              "type": "property"
+            }
           }
         },
         "props": {
@@ -557,7 +566,8 @@
               "lotId": null,
               "lotOperationEventId": null,
               "lotOperationId": null
-            }
+            },
+            "workOrderId": null
           },
           "path": "components/lotOperationEditor"
         },
