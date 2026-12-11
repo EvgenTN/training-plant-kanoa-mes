@@ -1,9 +1,9 @@
 {
   "custom": {
     "actualQtyKg": null,
-    "errorMessage": "",
+    "errorMessage": "No eligible order was selected. Return to the schedule and select an order.",
     "loading": false,
-    "order": null,
+    "order": {},
     "orderNotes": null,
     "receivedQtyKg": 0,
     "result": null,
@@ -20,7 +20,7 @@
     "system": {
       "onStartup": {
         "config": {
-          "script": "\tself.custom.loading = True\n\tself.custom.errorMessage = ''\n\tself.custom.result = None\n\tself.custom.actualQtyKg = None\n\ttry:\n\t\tparams = self.params.value or {}\n\t\torder = params.get('order') or {}\n\t\tworkOrderId = params.get('workOrderId') or order.get('workOrderId')\n\t\tself.custom.scheduledStart = params.get('scheduledStart')\n\t\tself.custom.orderNotes = params.get('orderNotes')\n\t\tif not order and workOrderId is not None:\n\t\t\torderResult = kanoaScripts.custom.ops.receiving.getReceivingOrder(workOrderId)\n\t\t\tif orderResult.get('status') == 'SUCCESS':\n\t\t\t\torder = orderResult.get('data', {}).get('order', {})\n\t\t\telse:\n\t\t\t\tself.custom.errorMessage = orderResult.get('message', 'Order is not eligible.')\n\t\tself.custom.order = order\n\t\tif workOrderId is None:\n\t\t\tself.custom.errorMessage = 'No eligible order was selected. Return to the schedule and select an order.'\n\t\t\treturn\n\t\tif not self.custom.orderNotes:\n\t\t\ttry:\n\t\t\t\torderRows = system.kanoa.order.getProductionOrders({'workOrderId': workOrderId, 'ignoreActualQty': True})\n\t\t\t\tself.custom.orderNotes = system.kanoa.utilities.getFieldValue('note', orderRows)\n\t\t\texcept Exception as notesExc:\n\t\t\t\tkanoaScripts.custom.ops.receiving.getLogger().error('Receive Material notes load failed: %s' % str(notesExc))\n\t\tassetsResult = kanoaScripts.custom.ops.receiving.getReceivingAssets()\n\t\tif assetsResult.get('status') == 'SUCCESS':\n\t\t\tassets = assetsResult.get('data', {})\n\t\t\tself.custom.truckOptions = [{'label': a.get('assetPath') or a.get('assetName'), 'value': a.get('assetId')} for a in assets.get('trucks', [])]\n\t\t\tself.custom.tankOptions = [{'label': a.get('assetPath') or a.get('assetName'), 'value': a.get('assetId')} for a in assets.get('tanks', [])]\n\t\telse:\n\t\t\tself.custom.errorMessage = assetsResult.get('message', 'Receiving assets could not be loaded.')\n\t\tqtyResult = kanoaScripts.custom.ops.receiving.getReceivedQtyForOrder(workOrderId)\n\t\tif qtyResult.get('status') == 'SUCCESS':\n\t\t\tself.custom.receivedQtyKg = qtyResult.get('data', {}).get('receivedQtyKg', 0)\n\t\t\ttry:\n\t\t\t\ttargetQty = float(self.custom.order.get('targetQty'))\n\t\t\texcept (TypeError, ValueError):\n\t\t\t\ttargetQty = None\n\t\t\tif targetQty is not None and targetQty > 0:\n\t\t\t\tremaining = max(0, targetQty - float(self.custom.receivedQtyKg or 0))\n\t\t\t\tself.custom.actualQtyKg = remaining\n\t\t\t\tif remaining <= 0:\n\t\t\t\t\tself.custom.errorMessage = 'This order is fully received. No further receipt can be recorded.'\n\t\t\telse:\n\t\t\t\tself.custom.errorMessage = 'The order target quantity is unavailable or not greater than zero. Receiving is blocked until a supervisor corrects the order.'\n\t\telse:\n\t\t\tself.custom.receivedQtyKg = None\n\t\t\tself.custom.errorMessage = qtyResult.get('message', 'Receipt history could not be loaded. Do not retry until the order is reconciled.')\n\texcept Exception as exc:\n\t\tkanoaScripts.custom.ops.receiving.getLogger().error('Receive Material startup failed: %s' % str(exc))\n\t\tself.custom.errorMessage = 'Could not load the selected order or receiving data. Return to the schedule or contact a supervisor.'\n\tfinally:\n\t\tself.custom.loading = False"
+          "script": "\tself.custom.loading \u003d True\n\tself.custom.errorMessage \u003d \u0027\u0027\n\tself.custom.result \u003d None\n\tself.custom.actualQtyKg \u003d None\n\ttry:\n\t\tparams \u003d self.params.value or {}\n\t\torder \u003d params.get(\u0027order\u0027) or {}\n\t\tworkOrderId \u003d params.get(\u0027workOrderId\u0027) or order.get(\u0027workOrderId\u0027)\n\t\tself.custom.scheduledStart \u003d params.get(\u0027scheduledStart\u0027)\n\t\tself.custom.orderNotes \u003d params.get(\u0027orderNotes\u0027)\n\t\tif not order and workOrderId is not None:\n\t\t\torderResult \u003d kanoaScripts.custom.ops.receiving.getReceivingOrder(workOrderId)\n\t\t\tif orderResult.get(\u0027status\u0027) \u003d\u003d \u0027SUCCESS\u0027:\n\t\t\t\torder \u003d orderResult.get(\u0027data\u0027, {}).get(\u0027order\u0027, {})\n\t\t\telse:\n\t\t\t\tself.custom.errorMessage \u003d orderResult.get(\u0027message\u0027, \u0027Order is not eligible.\u0027)\n\t\tself.custom.order \u003d order\n\t\tif workOrderId is None:\n\t\t\tself.custom.errorMessage \u003d \u0027No eligible order was selected. Return to the schedule and select an order.\u0027\n\t\t\treturn\n\t\tif not self.custom.orderNotes:\n\t\t\ttry:\n\t\t\t\torderRows \u003d system.kanoa.order.getProductionOrders({\u0027workOrderId\u0027: workOrderId, \u0027ignoreActualQty\u0027: True})\n\t\t\t\tself.custom.orderNotes \u003d system.kanoa.utilities.getFieldValue(\u0027note\u0027, orderRows)\n\t\t\texcept Exception as notesExc:\n\t\t\t\tkanoaScripts.custom.ops.receiving.getLogger().error(\u0027Receive Material notes load failed: %s\u0027 % str(notesExc))\n\t\tassetsResult \u003d kanoaScripts.custom.ops.receiving.getReceivingAssets()\n\t\tif assetsResult.get(\u0027status\u0027) \u003d\u003d \u0027SUCCESS\u0027:\n\t\t\tassets \u003d assetsResult.get(\u0027data\u0027, {})\n\t\t\tself.custom.truckOptions \u003d [{\u0027label\u0027: a.get(\u0027assetPath\u0027) or a.get(\u0027assetName\u0027), \u0027value\u0027: a.get(\u0027assetId\u0027)} for a in assets.get(\u0027trucks\u0027, [])]\n\t\t\tself.custom.tankOptions \u003d [{\u0027label\u0027: a.get(\u0027assetPath\u0027) or a.get(\u0027assetName\u0027), \u0027value\u0027: a.get(\u0027assetId\u0027)} for a in assets.get(\u0027tanks\u0027, [])]\n\t\telse:\n\t\t\tself.custom.errorMessage \u003d assetsResult.get(\u0027message\u0027, \u0027Receiving assets could not be loaded.\u0027)\n\t\tqtyResult \u003d kanoaScripts.custom.ops.receiving.getReceivedQtyForOrder(workOrderId)\n\t\tif qtyResult.get(\u0027status\u0027) \u003d\u003d \u0027SUCCESS\u0027:\n\t\t\tself.custom.receivedQtyKg \u003d qtyResult.get(\u0027data\u0027, {}).get(\u0027receivedQtyKg\u0027, 0)\n\t\t\ttry:\n\t\t\t\ttargetQty \u003d float(self.custom.order.get(\u0027targetQty\u0027))\n\t\t\texcept (TypeError, ValueError):\n\t\t\t\ttargetQty \u003d None\n\t\t\tif targetQty is not None and targetQty \u003e 0:\n\t\t\t\tremaining \u003d max(0, targetQty - float(self.custom.receivedQtyKg or 0))\n\t\t\t\tself.custom.actualQtyKg \u003d remaining\n\t\t\t\tif remaining \u003c\u003d 0:\n\t\t\t\t\tself.custom.errorMessage \u003d \u0027This order is fully received. No further receipt can be recorded.\u0027\n\t\t\telse:\n\t\t\t\tself.custom.errorMessage \u003d \u0027The order target quantity is unavailable or not greater than zero. Receiving is blocked until a supervisor corrects the order.\u0027\n\t\telse:\n\t\t\tself.custom.receivedQtyKg \u003d None\n\t\t\tself.custom.errorMessage \u003d qtyResult.get(\u0027message\u0027, \u0027Receipt history could not be loaded. Do not retry until the order is reconciled.\u0027)\n\texcept Exception as exc:\n\t\tkanoaScripts.custom.ops.receiving.getLogger().error(\u0027Receive Material startup failed: %s\u0027 % str(exc))\n\t\tself.custom.errorMessage \u003d \u0027Could not load the selected order or receiving data. Return to the schedule or contact a supervisor.\u0027\n\tfinally:\n\t\tself.custom.loading \u003d False"
         },
         "scope": "G",
         "type": "script"
@@ -40,14 +40,14 @@
     "custom.errorMessage": {
       "onChange": {
         "enabled": null,
-        "script": "\tresult = self.custom.result\n\tif result and result.get('status') in ('SUCCESS', 'TRANSFER_PENDING'):\n\t\treturn\n\tmessage = self.custom.errorMessage\n\tif not message:\n\t\treturn\n\tsystem.kanoa.toast.show({'type': 'error', 'message': message})\n\tlower = message.lower()\n\tif 'uncertain' in lower or 'supervisor' in lower or 'could not load' in lower or 'reconcile' in lower:\n\t\tsystem.perspective.openPopup('receivingErrorDetail', 'kanoa/core/templates/displays/messagePopup', {'text': message}, title='Receiving error', modal=True)\n\treturn"
+        "script": "\tresult \u003d self.custom.result\n\tif result and result.get(\u0027status\u0027) in (\u0027SUCCESS\u0027, \u0027TRANSFER_PENDING\u0027):\n\t\treturn\n\tmessage \u003d self.custom.errorMessage\n\tif not message:\n\t\treturn\n\tsystem.kanoa.toast.show({\u0027type\u0027: \u0027error\u0027, \u0027message\u0027: message})\n\tlower \u003d message.lower()\n\tif \u0027uncertain\u0027 in lower or \u0027supervisor\u0027 in lower or \u0027could not load\u0027 in lower or \u0027reconcile\u0027 in lower:\n\t\tsystem.perspective.openPopup(\u0027receivingErrorDetail\u0027, \u0027kanoa/core/templates/displays/messagePopup\u0027, {\u0027text\u0027: message}, title\u003d\u0027Receiving error\u0027, modal\u003dTrue)\n\treturn"
       },
       "persistent": true
     },
     "custom.result": {
       "onChange": {
         "enabled": null,
-        "script": "\tresult = self.custom.result\n\tif not result:\n\t\treturn\n\tstatus = result.get('status')\n\tdata = result.get('data') or {}\n\torder = self.custom.order or {}\n\torderNumber = data.get('orderNumber') or order.get('orderNumber') or 'this order'\n\tlotName = data.get('lotName') or '-'\n\tquantity = data.get('quantityKg')\n\tquantityText = str(quantity) if quantity is not None else '-'\n\ttruckName = data.get('truckName') or '-'\n\ttankName = data.get('tankName') or '-'\n\tif status == 'SUCCESS':\n\t\tsystem.kanoa.toast.show({'type': 'success', 'message': 'Receipt complete for order %s: lot %s, %s kg, truck %s, tank %s.' % (orderNumber, lotName, quantityText, truckName, tankName)})\n\telif status == 'TRANSFER_PENDING':\n\t\tsystem.kanoa.toast.show({'type': 'warning', 'message': 'Receipt recorded for order %s: lot %s (%s kg) remains at truck %s. Open Pending Transfers to complete the move to tank %s.' % (orderNumber, lotName, quantityText, truckName, tankName)})\n\treturn"
+        "script": "\tresult \u003d self.custom.result\n\tif not result:\n\t\treturn\n\tstatus \u003d result.get(\u0027status\u0027)\n\tdata \u003d result.get(\u0027data\u0027) or {}\n\torder \u003d self.custom.order or {}\n\torderNumber \u003d data.get(\u0027orderNumber\u0027) or order.get(\u0027orderNumber\u0027) or \u0027this order\u0027\n\tlotName \u003d data.get(\u0027lotName\u0027) or \u0027-\u0027\n\tquantity \u003d data.get(\u0027quantityKg\u0027)\n\tquantityText \u003d str(quantity) if quantity is not None else \u0027-\u0027\n\ttruckName \u003d data.get(\u0027truckName\u0027) or \u0027-\u0027\n\ttankName \u003d data.get(\u0027tankName\u0027) or \u0027-\u0027\n\tif status \u003d\u003d \u0027SUCCESS\u0027:\n\t\tsystem.kanoa.toast.show({\u0027type\u0027: \u0027success\u0027, \u0027message\u0027: \u0027Receipt complete for order %s: lot %s, %s kg, truck %s, tank %s.\u0027 % (orderNumber, lotName, quantityText, truckName, tankName)})\n\telif status \u003d\u003d \u0027TRANSFER_PENDING\u0027:\n\t\tsystem.kanoa.toast.show({\u0027type\u0027: \u0027warning\u0027, \u0027message\u0027: \u0027Receipt recorded for order %s: lot %s (%s kg) remains at truck %s. Open Pending Transfers to complete the move to tank %s.\u0027 % (orderNumber, lotName, quantityText, truckName, tankName)})\n\treturn"
       },
       "persistent": true
     },
@@ -96,8 +96,8 @@
                   "config": {
                     "path": "view.custom.loading"
                   },
-                  "type": "property",
-                  "overlayOptOut": true
+                  "overlayOptOut": true,
+                  "type": "property"
                 }
               },
               "props.params.values.showBar": {
@@ -105,18 +105,17 @@
                   "config": {
                     "path": "view.custom.loading"
                   },
-                  "type": "property",
-                  "overlayOptOut": true
+                  "overlayOptOut": true,
+                  "type": "property"
                 }
               }
             },
             "props": {
               "params": {
                 "values": {
-                  "showBar": false,
-                  "type": "INFO",
                   "text": "Loading order and receiving data...",
-                  "textColor": null
+                  "textColor": null,
+                  "type": "INFO"
                 }
               },
               "path": "kanoa/core/templates/displays/progressBar"
@@ -137,14 +136,14 @@
                   "config": {
                     "path": "view.custom.order.workOrderId"
                   },
-                  "type": "property",
                   "overlayOptOut": true,
                   "transforms": [
                     {
                       "code": "\treturn not value",
                       "type": "script"
                     }
-                  ]
+                  ],
+                  "type": "property"
                 }
               }
             },
@@ -203,26 +202,26 @@
               "grow": 1,
               "shrink": 0
             },
-            "props": {
-              "style": {
-                "classes": "kanoa/font/default"
-              }
-            },
             "propConfig": {
               "props.text": {
                 "binding": {
                   "config": {
                     "path": "view.custom.order.orderNumber"
                   },
-                  "type": "property",
                   "overlayOptOut": true,
                   "transforms": [
                     {
-                      "code": "\tif value is None: return u'\\u2014'\n\tif unicode(value).strip() == '': return u'\\u2014'\n\treturn unicode(value)",
+                      "code": "\tif value is None: return u\u0027\\u2014\u0027\n\tif unicode(value).strip() \u003d\u003d \u0027\u0027: return u\u0027\\u2014\u0027\n\treturn unicode(value)",
                       "type": "script"
                     }
-                  ]
+                  ],
+                  "type": "property"
                 }
+              }
+            },
+            "props": {
+              "style": {
+                "classes": "kanoa/font/default"
               }
             },
             "type": "ia.display.label"
@@ -274,26 +273,26 @@
               "grow": 1,
               "shrink": 0
             },
-            "props": {
-              "style": {
-                "classes": "kanoa/font/default"
-              }
-            },
             "propConfig": {
               "props.text": {
                 "binding": {
                   "config": {
                     "path": "view.custom.order.description"
                   },
-                  "type": "property",
                   "overlayOptOut": true,
                   "transforms": [
                     {
-                      "code": "\tif value is None: return u'\\u2014'\n\tif unicode(value).strip() == '': return u'\\u2014'\n\treturn unicode(value)",
+                      "code": "\tif value is None: return u\u0027\\u2014\u0027\n\tif unicode(value).strip() \u003d\u003d \u0027\u0027: return u\u0027\\u2014\u0027\n\treturn unicode(value)",
                       "type": "script"
                     }
-                  ]
+                  ],
+                  "type": "property"
                 }
+              }
+            },
+            "props": {
+              "style": {
+                "classes": "kanoa/font/default"
               }
             },
             "type": "ia.display.label"
@@ -345,11 +344,6 @@
               "grow": 1,
               "shrink": 0
             },
-            "props": {
-              "style": {
-                "classes": "kanoa/font/default"
-              }
-            },
             "propConfig": {
               "props.text": {
                 "binding": {
@@ -363,12 +357,17 @@
                   "overlayOptOut": true,
                   "transforms": [
                     {
-                      "code": "\tif value['target'] is None: return 'Unavailable'\n\ttry:\n\t\tqty = system.kanoa.utilities.formatNumber('#,##0.###', value['target'])\n\texcept Exception:\n\t\tqty = unicode(value['target'])\n\treturn '%s %s' % (qty, value['unit'] or 'kg')",
+                      "code": "\tif value[\u0027target\u0027] is None: return \u0027Unavailable\u0027\n\ttry:\n\t\tqty \u003d system.kanoa.utilities.formatNumber(\u0027#,##0.###\u0027, value[\u0027target\u0027])\n\texcept Exception:\n\t\tqty \u003d unicode(value[\u0027target\u0027])\n\treturn \u0027%s %s\u0027 % (qty, value[\u0027unit\u0027] or \u0027kg\u0027)",
                       "type": "script"
                     }
                   ],
                   "type": "expr-struct"
                 }
+              }
+            },
+            "props": {
+              "style": {
+                "classes": "kanoa/font/default"
               }
             },
             "type": "ia.display.label"
@@ -420,26 +419,26 @@
               "grow": 1,
               "shrink": 0
             },
-            "props": {
-              "style": {
-                "classes": "kanoa/font/default"
-              }
-            },
             "propConfig": {
               "props.text": {
                 "binding": {
                   "config": {
-                    "path": "view.custom.scheduledStart"
+                    "path": "view.custom.order.dueDate"
                   },
-                  "type": "property",
                   "overlayOptOut": true,
                   "transforms": [
                     {
-                      "code": "\tif value is None: return 'Unavailable'\n\ttry:\n\t\tif isinstance(value, basestring):\n\t\t\ttext = value.strip()\n\t\t\tif len(text) >= 16:\n\t\t\t\treturn '%s/%s/%s %s' % (text[5:7], text[8:10], text[0:4], text[11:16])\n\t\t\treturn text\n\t\treturn system.date.format(value, 'MM/dd/yyyy HH:mm')\n\texcept Exception:\n\t\treturn unicode(value)",
+                      "code": "\tif value is None: return \u0027Unavailable\u0027\n\ttry:\n\t\tif isinstance(value, basestring):\n\t\t\ttext \u003d value.strip()\n\t\t\tif len(text) \u003e\u003d 16:\n\t\t\t\treturn \u0027%s/%s/%s %s\u0027 % (text[5:7], text[8:10], text[0:4], text[11:16])\n\t\t\treturn text\n\t\treturn system.date.format(value, \u0027MM/dd/yyyy HH:mm\u0027)\n\texcept Exception:\n\t\treturn unicode(value)",
                       "type": "script"
                     }
-                  ]
+                  ],
+                  "type": "property"
                 }
+              }
+            },
+            "props": {
+              "style": {
+                "classes": "kanoa/font/default"
               }
             },
             "type": "ia.display.label"
@@ -491,26 +490,26 @@
               "grow": 1,
               "shrink": 0
             },
-            "props": {
-              "style": {
-                "classes": "kanoa/font/default"
-              }
-            },
             "propConfig": {
               "props.text": {
                 "binding": {
                   "config": {
                     "path": "view.custom.order.status"
                   },
-                  "type": "property",
                   "overlayOptOut": true,
                   "transforms": [
                     {
-                      "code": "\tif value is None: return u'\\u2014'\n\tif unicode(value).strip() == '': return u'\\u2014'\n\treturn unicode(value)",
+                      "code": "\tif value is None: return u\u0027\\u2014\u0027\n\tif unicode(value).strip() \u003d\u003d \u0027\u0027: return u\u0027\\u2014\u0027\n\treturn unicode(value)",
                       "type": "script"
                     }
-                  ]
+                  ],
+                  "type": "property"
                 }
+              }
+            },
+            "props": {
+              "style": {
+                "classes": "kanoa/font/default"
               }
             },
             "type": "ia.display.label"
@@ -533,80 +532,37 @@
         "type": "ia.container.flex"
       },
       {
-        "children": [
-          {
-            "meta": {
-              "domId": "lblNotesLabel",
-              "name": "lblNotesLabel"
-            },
-            "position": {
-              "basis": "65px",
-              "shrink": 0
-            },
-            "props": {
-              "style": {
-                "classes": "kanoa/font/default",
-                "textAlign": "right",
-                "marginTop": "5px"
-              },
-              "text": "Notes",
-              "alignVertical": "top"
-            },
-            "type": "ia.display.label"
-          },
-          {
-            "meta": {
-              "domId": "lblNotesValue",
-              "name": "lblNotesValue"
-            },
-            "position": {
-              "basis": "200px",
-              "grow": 1,
-              "shrink": 0
-            },
-            "props": {
-              "style": {
-                "classes": "kanoa/font/default",
-                "overflowWrap": "break-word",
-                "whiteSpace": "normal"
-              }
-            },
-            "propConfig": {
-              "props.text": {
-                "binding": {
-                  "config": {
-                    "path": "view.custom.orderNotes"
-                  },
-                  "type": "property",
-                  "overlayOptOut": true,
-                  "transforms": [
-                    {
-                      "code": "\tif value is None: return u'\\u2014'\n\tif unicode(value).strip() == '': return u'\\u2014'\n\treturn unicode(value)",
-                      "type": "script"
-                    }
-                  ]
-                }
-              }
-            },
-            "type": "ia.display.label"
-          }
-        ],
         "meta": {
-          "domId": "flxCntNotes",
-          "name": "flxCntNotes"
+          "name": "EmbeddedView"
         },
         "position": {
-          "basis": "30px",
-          "grow": 1,
-          "shrink": 0
+          "basis": "320px"
         },
-        "props": {
-          "style": {
-            "gap": 5,
-            "overflow": "hidden"
+        "propConfig": {
+          "props.params.orderNumber": {
+            "binding": {
+              "config": {
+                "path": "view.custom.order.orderNumber"
+              },
+              "overlayOptOut": true,
+              "type": "property"
+            }
           }
         },
-        "type": "ia.container.flex"
+        "props": {
+          "params": {
+            "lotOperationName": "Receive",
+            "orderNumber": null,
+            "serialName": "RCV",
+            "value": {
+              "lotId": null,
+              "lotOperationEventId": null,
+              "lotOperationId": null
+            }
+          },
+          "path": "components/lotOperationEditor"
+        },
+        "type": "ia.display.view"
       },
       {
         "children": [
@@ -636,6 +592,31 @@
             "position": {
               "grow": 1
             },
+            "propConfig": {
+              "props.params.values.data": {
+                "binding": {
+                  "config": {
+                    "expression": "1"
+                  },
+                  "transforms": [
+                    {
+                      "code": "\treturn system.kanoa.asset.getAssets({\u0027assetPath\u0027: \u0027Training Plant\\\\Receiving\\\\%\u0027, \u0027assetTypeName\u0027: \u0027Storage Location\u0027, \u0027enabled\u0027: True})",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "expr"
+                }
+              },
+              "props.params.values.path": {
+                "binding": {
+                  "config": {
+                    "path": "view.custom.truckPath"
+                  },
+                  "overlayOptOut": true,
+                  "type": "property"
+                }
+              }
+            },
             "props": {
               "params": {
                 "values": {
@@ -660,31 +641,6 @@
               "path": "kanoa/core/templates/selectors/tree/selector",
               "style": {
                 "height": 30
-              }
-            },
-            "propConfig": {
-              "props.params.values.data": {
-                "binding": {
-                  "config": {
-                    "expression": "1"
-                  },
-                  "transforms": [
-                    {
-                      "code": "\treturn system.kanoa.asset.getAssets({'assetPath': 'Training Plant\\\\Receiving\\\\%', 'assetTypeName': 'Storage Location', 'enabled': True})",
-                      "type": "script"
-                    }
-                  ],
-                  "type": "expr"
-                }
-              },
-              "props.params.values.path": {
-                "binding": {
-                  "config": {
-                    "path": "view.custom.truckPath"
-                  },
-                  "type": "property",
-                  "overlayOptOut": true
-                }
               }
             },
             "type": "ia.display.view"
@@ -717,7 +673,6 @@
               "basis": "65px",
               "shrink": 0
             },
-            "props": {},
             "type": "ia.display.label"
           },
           {
@@ -749,30 +704,30 @@
           "basis": "30px",
           "shrink": 0
         },
-        "props": {
-          "style": {
-            "gap": 5,
-            "overflow": "hidden"
-          }
-        },
-        "type": "ia.container.flex",
         "propConfig": {
           "position.display": {
             "binding": {
               "config": {
                 "path": "view.custom.truckOptions"
               },
-              "type": "property",
               "overlayOptOut": true,
               "transforms": [
                 {
-                  "code": "\treturn len(value or []) == 0",
+                  "code": "\treturn len(value or []) \u003d\u003d 0",
                   "type": "script"
                 }
-              ]
+              ],
+              "type": "property"
             }
           }
-        }
+        },
+        "props": {
+          "style": {
+            "gap": 5,
+            "overflow": "hidden"
+          }
+        },
+        "type": "ia.container.flex"
       },
       {
         "children": [
@@ -802,6 +757,31 @@
             "position": {
               "grow": 1
             },
+            "propConfig": {
+              "props.params.values.data": {
+                "binding": {
+                  "config": {
+                    "expression": "1"
+                  },
+                  "transforms": [
+                    {
+                      "code": "\treturn system.kanoa.asset.getAssets({\u0027assetPath\u0027: \u0027Training Plant\\\\Bulk Storage\\\\%\u0027, \u0027assetTypeName\u0027: \u0027Storage Location\u0027, \u0027enabled\u0027: True})",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "expr"
+                }
+              },
+              "props.params.values.path": {
+                "binding": {
+                  "config": {
+                    "path": "view.custom.tankPath"
+                  },
+                  "overlayOptOut": true,
+                  "type": "property"
+                }
+              }
+            },
             "props": {
               "params": {
                 "values": {
@@ -826,31 +806,6 @@
               "path": "kanoa/core/templates/selectors/tree/selector",
               "style": {
                 "height": 30
-              }
-            },
-            "propConfig": {
-              "props.params.values.data": {
-                "binding": {
-                  "config": {
-                    "expression": "1"
-                  },
-                  "transforms": [
-                    {
-                      "code": "\treturn system.kanoa.asset.getAssets({'assetPath': 'Training Plant\\\\Bulk Storage\\\\%', 'assetTypeName': 'Storage Location', 'enabled': True})",
-                      "type": "script"
-                    }
-                  ],
-                  "type": "expr"
-                }
-              },
-              "props.params.values.path": {
-                "binding": {
-                  "config": {
-                    "path": "view.custom.tankPath"
-                  },
-                  "type": "property",
-                  "overlayOptOut": true
-                }
               }
             },
             "type": "ia.display.view"
@@ -883,7 +838,6 @@
               "basis": "65px",
               "shrink": 0
             },
-            "props": {},
             "type": "ia.display.label"
           },
           {
@@ -915,30 +869,30 @@
           "basis": "30px",
           "shrink": 0
         },
-        "props": {
-          "style": {
-            "gap": 5,
-            "overflow": "hidden"
-          }
-        },
-        "type": "ia.container.flex",
         "propConfig": {
           "position.display": {
             "binding": {
               "config": {
                 "path": "view.custom.tankOptions"
               },
-              "type": "property",
               "overlayOptOut": true,
               "transforms": [
                 {
-                  "code": "\treturn len(value or []) == 0",
+                  "code": "\treturn len(value or []) \u003d\u003d 0",
                   "type": "script"
                 }
-              ]
+              ],
+              "type": "property"
             }
           }
-        }
+        },
+        "props": {
+          "style": {
+            "gap": 5,
+            "overflow": "hidden"
+          }
+        },
+        "type": "ia.container.flex"
       },
       {
         "children": [
@@ -974,16 +928,16 @@
                 "binding": {
                   "config": {
                     "struct": {
+                      "received": "{view.custom.receivedQtyKg}",
                       "submitting": "{view.custom.submitting}",
-                      "target": "{view.custom.order.targetQty}",
-                      "received": "{view.custom.receivedQtyKg}"
+                      "target": "{view.custom.order.targetQty}"
                     },
                     "waitOnAll": true
                   },
                   "overlayOptOut": true,
                   "transforms": [
                     {
-                      "code": "\tif value['submitting']: return False\n\tif value['received'] is None: return False\n\ttry:\n\t\ttarget = float(value['target'])\n\texcept (TypeError, ValueError):\n\t\treturn False\n\tif target <= 0: return False\n\treturn float(value['received'] or 0) < target",
+                      "code": "\tif value[\u0027submitting\u0027]: return False\n\tif value[\u0027received\u0027] is None: return False\n\ttry:\n\t\ttarget \u003d float(value[\u0027target\u0027])\n\texcept (TypeError, ValueError):\n\t\treturn False\n\tif target \u003c\u003d 0: return False\n\treturn float(value[\u0027received\u0027] or 0) \u003c target",
                       "type": "script"
                     }
                   ],
@@ -993,11 +947,11 @@
               "props.value": {
                 "binding": {
                   "config": {
-                    "path": "view.custom.actualQtyKg",
-                    "bidirectional": true
+                    "bidirectional": true,
+                    "path": "view.custom.actualQtyKg"
                   },
-                  "type": "property",
-                  "overlayOptOut": true
+                  "overlayOptOut": true,
+                  "type": "property"
                 }
               }
             },
@@ -1052,7 +1006,7 @@
               "component": {
                 "onActionPerformed": {
                   "config": {
-                    "script": "\tif self.view.custom.submitting:\n\t\treturn\n\tif not self.view.custom.order:\n\t\tself.view.custom.errorMessage = 'No eligible order was selected. Return to the schedule and select an order.'\n\t\treturn\n\tif self.view.custom.actualQtyKg is None or self.view.custom.truckAssetId is None or self.view.custom.tankAssetId is None:\n\t\tself.view.custom.errorMessage = 'Enter an actual quantity and select a receiving truck and destination tank.'\n\t\treturn\n\tmsg = 'Confirm receipt of %s kg for order %s?' % (self.view.custom.actualQtyKg, self.view.custom.order.get('orderNumber') or 'this order')\n\tsystem.perspective.openPopup('receiptConfirmPopup', 'kanoa/core/templates/inputs/confirm', {'text': msg, 'messageHandler': 'confirmReceiveOrder'}, title='Confirm receipt', modal=True)\n\treturn"
+                    "script": "\tif self.view.custom.submitting:\n\t\treturn\n\tif not self.view.custom.order:\n\t\tself.view.custom.errorMessage \u003d \u0027No eligible order was selected. Return to the schedule and select an order.\u0027\n\t\treturn\n\tif self.view.custom.actualQtyKg is None or self.view.custom.truckAssetId is None or self.view.custom.tankAssetId is None:\n\t\tself.view.custom.errorMessage \u003d \u0027Enter an actual quantity and select a receiving truck and destination tank.\u0027\n\t\treturn\n\tmsg \u003d \u0027Confirm receipt of %s kg for order %s?\u0027 % (self.view.custom.actualQtyKg, self.view.custom.order.get(\u0027orderNumber\u0027) or \u0027this order\u0027)\n\tsystem.perspective.openPopup(\u0027receiptConfirmPopup\u0027, \u0027kanoa/core/templates/inputs/confirm\u0027, {\u0027text\u0027: msg, \u0027messageHandler\u0027: \u0027confirmReceiveOrder\u0027}, title\u003d\u0027Confirm receipt\u0027, modal\u003dTrue)\n\treturn"
                   },
                   "scope": "G",
                   "type": "script"
@@ -1071,16 +1025,16 @@
                 "binding": {
                   "config": {
                     "struct": {
+                      "received": "{view.custom.receivedQtyKg}",
                       "submitting": "{view.custom.submitting}",
-                      "target": "{view.custom.order.targetQty}",
-                      "received": "{view.custom.receivedQtyKg}"
+                      "target": "{view.custom.order.targetQty}"
                     },
                     "waitOnAll": true
                   },
                   "overlayOptOut": true,
                   "transforms": [
                     {
-                      "code": "\tif value['submitting']: return False\n\tif value['received'] is None: return False\n\ttry:\n\t\ttarget = float(value['target'])\n\texcept (TypeError, ValueError):\n\t\treturn False\n\tif target <= 0: return False\n\treturn float(value['received'] or 0) < target",
+                      "code": "\tif value[\u0027submitting\u0027]: return False\n\tif value[\u0027received\u0027] is None: return False\n\ttry:\n\t\ttarget \u003d float(value[\u0027target\u0027])\n\texcept (TypeError, ValueError):\n\t\treturn False\n\tif target \u003c\u003d 0: return False\n\treturn float(value[\u0027received\u0027] or 0) \u003c target",
                       "type": "script"
                     }
                   ],
@@ -1101,7 +1055,7 @@
               "component": {
                 "onActionPerformed": {
                   "config": {
-                    "script": "\tsystem.perspective.navigate(view='training/receivingOrdersSchedule')"
+                    "script": "\tsystem.perspective.navigate(view\u003d\u0027training/receivingOrdersSchedule\u0027)"
                   },
                   "scope": "G",
                   "type": "script"
@@ -1121,14 +1075,14 @@
                   "config": {
                     "path": "view.custom.submitting"
                   },
-                  "type": "property",
                   "overlayOptOut": true,
                   "transforms": [
                     {
                       "code": "\treturn not value",
                       "type": "script"
                     }
-                  ]
+                  ],
+                  "type": "property"
                 }
               }
             },
@@ -1150,12 +1104,12 @@
           "shrink": 0
         },
         "props": {
+          "justify": "center",
           "style": {
             "gap": "5px",
             "overflow": "hidden",
             "padding": "5px"
-          },
-          "justify": "center"
+          }
         },
         "type": "ia.container.flex"
       }
@@ -1180,21 +1134,21 @@
         {
           "messageType": "receivingTruckSelected",
           "pageScope": true,
-          "script": "\tselection = payload.get('selection') or []\n\tif len(selection) == 0:\n\t\tself.view.custom.truckAssetId = None\n\t\tself.view.custom.truckPath = None\n\t\treturn\n\tvalue = selection[0].get('value') or {}\n\tassetId = value.get('assetId')\n\tif assetId is None or unicode(assetId).strip() == '':\n\t\tself.view.custom.truckAssetId = None\n\t\tself.view.custom.truckPath = None\n\t\tself.view.custom.errorMessage = 'Select a Storage Location, not a folder.'\n\t\tsystem.perspective.sendMessage('clearSelection', {'selectorId': payload.get('selectorId')})\n\t\treturn\n\tself.view.custom.truckAssetId = assetId\n\tself.view.custom.truckPath = value.get('path') or value.get('assetPath')\n\tself.view.custom.errorMessage = ''\n\treturn",
+          "script": "\tselection \u003d payload.get(\u0027selection\u0027) or []\n\tif len(selection) \u003d\u003d 0:\n\t\tself.view.custom.truckAssetId \u003d None\n\t\tself.view.custom.truckPath \u003d None\n\t\treturn\n\tvalue \u003d selection[0].get(\u0027value\u0027) or {}\n\tassetId \u003d value.get(\u0027assetId\u0027)\n\tif assetId is None or unicode(assetId).strip() \u003d\u003d \u0027\u0027:\n\t\tself.view.custom.truckAssetId \u003d None\n\t\tself.view.custom.truckPath \u003d None\n\t\tself.view.custom.errorMessage \u003d \u0027Select a Storage Location, not a folder.\u0027\n\t\tsystem.perspective.sendMessage(\u0027clearSelection\u0027, {\u0027selectorId\u0027: payload.get(\u0027selectorId\u0027)})\n\t\treturn\n\tself.view.custom.truckAssetId \u003d assetId\n\tself.view.custom.truckPath \u003d value.get(\u0027path\u0027) or value.get(\u0027assetPath\u0027)\n\tself.view.custom.errorMessage \u003d \u0027\u0027\n\treturn",
           "sessionScope": false,
           "viewScope": false
         },
         {
           "messageType": "receivingTankSelected",
           "pageScope": true,
-          "script": "\tselection = payload.get('selection') or []\n\tif len(selection) == 0:\n\t\tself.view.custom.tankAssetId = None\n\t\tself.view.custom.tankPath = None\n\t\treturn\n\tvalue = selection[0].get('value') or {}\n\tassetId = value.get('assetId')\n\tif assetId is None or unicode(assetId).strip() == '':\n\t\tself.view.custom.tankAssetId = None\n\t\tself.view.custom.tankPath = None\n\t\tself.view.custom.errorMessage = 'Select a Storage Location, not a folder.'\n\t\tsystem.perspective.sendMessage('clearSelection', {'selectorId': payload.get('selectorId')})\n\t\treturn\n\tself.view.custom.tankAssetId = assetId\n\tself.view.custom.tankPath = value.get('path') or value.get('assetPath')\n\tself.view.custom.errorMessage = ''\n\treturn",
+          "script": "\tselection \u003d payload.get(\u0027selection\u0027) or []\n\tif len(selection) \u003d\u003d 0:\n\t\tself.view.custom.tankAssetId \u003d None\n\t\tself.view.custom.tankPath \u003d None\n\t\treturn\n\tvalue \u003d selection[0].get(\u0027value\u0027) or {}\n\tassetId \u003d value.get(\u0027assetId\u0027)\n\tif assetId is None or unicode(assetId).strip() \u003d\u003d \u0027\u0027:\n\t\tself.view.custom.tankAssetId \u003d None\n\t\tself.view.custom.tankPath \u003d None\n\t\tself.view.custom.errorMessage \u003d \u0027Select a Storage Location, not a folder.\u0027\n\t\tsystem.perspective.sendMessage(\u0027clearSelection\u0027, {\u0027selectorId\u0027: payload.get(\u0027selectorId\u0027)})\n\t\treturn\n\tself.view.custom.tankAssetId \u003d assetId\n\tself.view.custom.tankPath \u003d value.get(\u0027path\u0027) or value.get(\u0027assetPath\u0027)\n\tself.view.custom.errorMessage \u003d \u0027\u0027\n\treturn",
           "sessionScope": false,
           "viewScope": false
         },
         {
           "messageType": "confirmReceiveOrder",
           "pageScope": true,
-          "script": "\tfrom threading import RLock\n\tlockKey = 'kanoaReceivingSubmit:%s:%s' % (self.session.props.id, self.view.id)\n\tlock = system.util.getGlobals().setdefault(lockKey, RLock())\n\twith lock:\n\t\tpriorResult = self.view.custom.result\n\t\tif priorResult and priorResult.get('status') in ('SUCCESS', 'TRANSFER_PENDING'):\n\t\t\treturn\n\t\tif self.view.custom.submitting:\n\t\t\treturn\n\t\tself.view.custom.submitting = True\n\t\tself.view.custom.loading = True\n\t\ttry:\n\t\t\tworkOrderId = self.view.custom.order.get('workOrderId')\n\t\t\tresult = kanoaScripts.custom.ops.receiving.receiveOrder(\n\t\t\t\tworkOrderId,\n\t\t\t\tself.view.custom.actualQtyKg,\n\t\t\t\tself.view.custom.truckAssetId,\n\t\t\t\tself.view.custom.tankAssetId,\n\t\t\t\tself.session.props.auth.user\n\t\t\t)\n\t\t\tself.view.custom.result = result\n\t\t\tself.view.custom.errorMessage = '' if result.get('status') in ('SUCCESS', 'TRANSFER_PENDING') else result.get('message', '')\n\t\texcept Exception as exc:\n\t\t\tkanoaScripts.custom.ops.receiving.getLogger().error('Perspective receive handler failed: %s' % str(exc))\n\t\t\tself.view.custom.errorMessage = 'Receipt outcome may be uncertain. Check Pending Transfers or ask a supervisor before retrying.'\n\t\tfinally:\n\t\t\tself.view.custom.submitting = False\n\t\t\tself.view.custom.loading = False\n\treturn",
+          "script": "\tfrom threading import RLock\n\tlockKey \u003d \u0027kanoaReceivingSubmit:%s:%s\u0027 % (self.session.props.id, self.view.id)\n\tlock \u003d system.util.getGlobals().setdefault(lockKey, RLock())\n\twith lock:\n\t\tpriorResult \u003d self.view.custom.result\n\t\tif priorResult and priorResult.get(\u0027status\u0027) in (\u0027SUCCESS\u0027, \u0027TRANSFER_PENDING\u0027):\n\t\t\treturn\n\t\tif self.view.custom.submitting:\n\t\t\treturn\n\t\tself.view.custom.submitting \u003d True\n\t\tself.view.custom.loading \u003d True\n\t\ttry:\n\t\t\tworkOrderId \u003d self.view.custom.order.get(\u0027workOrderId\u0027)\n\t\t\tresult \u003d kanoaScripts.custom.ops.receiving.receiveOrder(\n\t\t\t\tworkOrderId,\n\t\t\t\tself.view.custom.actualQtyKg,\n\t\t\t\tself.view.custom.truckAssetId,\n\t\t\t\tself.view.custom.tankAssetId,\n\t\t\t\tself.session.props.auth.user\n\t\t\t)\n\t\t\tself.view.custom.result \u003d result\n\t\t\tself.view.custom.errorMessage \u003d \u0027\u0027 if result.get(\u0027status\u0027) in (\u0027SUCCESS\u0027, \u0027TRANSFER_PENDING\u0027) else result.get(\u0027message\u0027, \u0027\u0027)\n\t\texcept Exception as exc:\n\t\t\tkanoaScripts.custom.ops.receiving.getLogger().error(\u0027Perspective receive handler failed: %s\u0027 % str(exc))\n\t\t\tself.view.custom.errorMessage \u003d \u0027Receipt outcome may be uncertain. Check Pending Transfers or ask a supervisor before retrying.\u0027\n\t\tfinally:\n\t\t\tself.view.custom.submitting \u003d False\n\t\t\tself.view.custom.loading \u003d False\n\treturn",
           "sessionScope": false,
           "viewScope": false
         }

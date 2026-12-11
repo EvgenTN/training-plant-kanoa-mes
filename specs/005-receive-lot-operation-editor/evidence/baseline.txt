@@ -1,0 +1,17 @@
+# Baseline before feature 005 (2026-12-11)
+
+JSON parse: OK for LOE, OLE, RM
+
+## git status (pre-existing, not part of 005)
+ M services/ignition/projects/kanoaCustomCore/com.inductiveautomation.perspective/views/training/receiveMaterial/resource.json
+ M services/ignition/projects/kanoaCustomCore/com.inductiveautomation.perspective/views/training/receiveMaterial/thumbnail.png
+ M services/ignition/projects/kanoaCustomCore/com.inductiveautomation.perspective/views/training/receiveMaterial/view.json
+?? services/ignition/projects/kanoaCustomCore/com.inductiveautomation.perspective/views/components/lotOperationEditor/
+?? services/ignition/projects/kanoaCustomCore/com.inductiveautomation.perspective/views/components/outputLotEventEditor/
+
+receiveMaterial already has uncommitted edits (view.json, resource.json, thumbnail.png) from earlier work; the two editors are untracked copies of kanoaAPP views.
+
+## sha256
+db8a5b505a0e0d127b6867fb139c7bddc1a7d045cc24a48c43128968fee6836e  services/ignition/projects/kanoaCustomCore/com.inductiveautomation.perspective/views/components/lotOperationEditor/view.json
+f03e1164cea8e9a0d12b2c5a939011f9f0f02555388ac5044d992703c3431876  services/ignition/projects/kanoaCustomCore/com.inductiveautomation.perspective/views/components/outputLotEventEditor/view.json
+d29ea3dd593d466c112ebeb7609f1e1654aa2d4a323482985e9c7b963f09cde3  services/ignition/projects/kanoaCustomCore/com.inductiveautomation.perspective/views/training/receiveMaterial/view.json
