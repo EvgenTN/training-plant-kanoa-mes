@@ -272,6 +272,7 @@ def _orderSummary(order):
 		dict: Minimal order summary; no editable schedule values are included.
 	Updated:
 		2026-11-13: Initial implementation.
+		2026-12-11: Added read-only dueDate for the Receive Material header.
 	"""
 	description = order.get('workOrderTitle') or order.get('itemDescription') or ''
 	return {
@@ -283,7 +284,8 @@ def _orderSummary(order):
 		'targetQty': order.get('reqdQty'),
 		'unitName': order.get('itemUnitName'),
 		'itemUnitId': order.get('itemUnitId'),
-		'status': order.get('workOrderStatusName')
+		'status': order.get('workOrderStatusName'),
+		'dueDate': order.get('dueDate')
 	}
 
 

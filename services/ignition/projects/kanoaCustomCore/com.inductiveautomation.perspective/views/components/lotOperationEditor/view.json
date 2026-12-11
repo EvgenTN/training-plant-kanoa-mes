@@ -13,6 +13,7 @@
       "displayPath": null,
       "enabled": null,
       "iconPath": null,
+      "mobile": null,
       "oeeEnabled": null,
       "parentId": null,
       "path": null,
@@ -41,75 +42,45 @@
       "$": [
         "ds",
         192,
-        1780349774582
+        1796981814068
       ],
       "$columns": [
         {
           "data": [
-            48,
-            57,
-            47,
             3,
-            68,
             4,
             5,
-            56,
+            10,
             6,
-            59,
+            11,
             7,
-            52,
             8,
-            49,
-            21,
-            50,
             2,
-            58,
             9,
-            1,
-            53
+            1
           ],
           "name": "itemUnitId",
           "type": "Integer"
         },
         {
           "data": [
-            "bag",
-            "baggies",
-            "bags",
             "Bottles",
-            "boxes",
             "Cans",
             "Cases",
-            "eggs and bacon",
+            "ea",
             "Gallons",
-            "LB",
+            "kg",
             "lbs",
-            "links",
             "Loaves",
-            "meatballs",
-            "mg",
-            "oranges",
             "oz",
-            "testUnits",
             "Trays",
-            "units",
-            "wafers"
+            "units"
           ],
           "name": "itemUnitName",
           "type": "String"
         },
         {
           "data": [
-            true,
-            true,
-            true,
-            true,
-            true,
-            true,
-            true,
-            true,
-            true,
-            true,
             true,
             true,
             true,
@@ -127,97 +98,57 @@
         },
         {
           "data": [
-            5,
-            5,
-            5,
-            5,
-            5,
-            5,
-            5,
-            5,
-            5,
-            18,
-            5,
-            5,
-            5,
-            5,
-            5,
-            7,
-            5,
-            18,
-            5,
-            5,
-            5
+            1,
+            1,
+            1,
+            1,
+            1,
+            4,
+            1,
+            1,
+            1,
+            1,
+            1
           ],
           "name": "createdBy",
           "type": "Integer"
         },
         {
           "data": [
-            "jason",
-            "jason",
-            "jason",
-            "jason",
-            "jason",
-            "jason",
-            "jason",
-            "jason",
-            "jason",
-            "JasonZ",
-            "jason",
-            "jason",
-            "jason",
-            "jason",
-            "jason",
-            "per",
-            "jason",
-            "JasonZ",
-            "jason",
-            "jason",
-            "jason"
+            "SYSTEM",
+            "SYSTEM",
+            "SYSTEM",
+            "SYSTEM",
+            "SYSTEM",
+            "admin",
+            "SYSTEM",
+            "SYSTEM",
+            "SYSTEM",
+            "SYSTEM",
+            "SYSTEM"
           ],
           "name": "createdByUser",
           "type": "String"
         },
         {
           "data": [
-            1705091944050,
-            1760629937143,
-            1705091539100,
-            1700697600000,
-            1780244632803,
-            1700697600000,
-            1700697600000,
-            1760629902700,
-            1700697600000,
-            1770682099523,
-            1700697600000,
-            1737994087270,
-            1700697600000,
-            1705092143070,
-            1700764636330,
-            1705440960530,
-            1700697600000,
-            1770682099510,
-            1700697600000,
-            1700697600000,
-            1757376000000
+            1794840861503,
+            1794840861503,
+            1794840861503,
+            1794840861503,
+            1794840861503,
+            1794903205940,
+            1794840861503,
+            1794840861503,
+            1794840861503,
+            1794840861503,
+            1794840861503
           ],
           "name": "createdDate",
           "type": "Date"
         },
         {
           "data": [
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
             null,
             null,
             null,
@@ -245,16 +176,6 @@
             null,
             null,
             null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
             null
           ],
           "name": "changedByUser",
@@ -272,16 +193,6 @@
             null,
             null,
             null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
             null
           ],
           "name": "changedDate",
@@ -289,27 +200,17 @@
         },
         {
           "data": [
-            "jason on Jan 12 2024  8:39PM",
-            "jason on Oct 16 2025  3:52PM",
-            "jason on Jan 12 2024  8:32PM",
-            "jason on Nov 23 2023 12:00AM",
-            "jason on May 31 2026  4:23PM",
-            "jason on Nov 23 2023 12:00AM",
-            "jason on Nov 23 2023 12:00AM",
-            "jason on Oct 16 2025  3:51PM",
-            "jason on Nov 23 2023 12:00AM",
-            "JasonZ on Feb 10 2026 12:08AM",
-            "jason on Nov 23 2023 12:00AM",
-            "jason on Jan 27 2025  4:08PM",
-            "jason on Nov 23 2023 12:00AM",
-            "jason on Jan 12 2024  8:42PM",
-            "jason on Nov 23 2023  6:37PM",
-            "per on Jan 16 2024  9:36PM",
-            "jason on Nov 23 2023 12:00AM",
-            "JasonZ on Feb 10 2026 12:08AM",
-            "jason on Nov 23 2023 12:00AM",
-            "jason on Nov 23 2023 12:00AM",
-            "jason on Sep  9 2025 12:00AM"
+            "SYSTEM on Nov 16 2026  2:54PM",
+            "SYSTEM on Nov 16 2026  2:54PM",
+            "SYSTEM on Nov 16 2026  2:54PM",
+            "SYSTEM on Nov 16 2026  2:54PM",
+            "SYSTEM on Nov 16 2026  2:54PM",
+            "admin on Nov 17 2026  8:13AM",
+            "SYSTEM on Nov 16 2026  2:54PM",
+            "SYSTEM on Nov 16 2026  2:54PM",
+            "SYSTEM on Nov 16 2026  2:54PM",
+            "SYSTEM on Nov 16 2026  2:54PM",
+            "SYSTEM on Nov 16 2026  2:54PM"
           ],
           "name": "lastUpdated",
           "type": "String"
@@ -348,77 +249,47 @@
         "$": [
           "ts",
           192,
-          1780349775048
+          1796981814284
         ],
-        "$ts": 1780349774696
+        "$ts": 1796981814082
       }
     },
     "lotOperations": {
       "$": [
         "ds",
         192,
-        1780349774587
+        1796981814074
       ],
       "$columns": [
         {
           "data": [
-            22,
-            31,
-            32,
-            9,
-            20,
-            23,
-            37,
-            7,
-            29,
-            14,
-            8,
+            5,
             3,
-            33,
-            1,
-            19
+            4,
+            2,
+            1
           ],
           "name": "lotOperationId",
           "type": "Integer"
         },
         {
           "data": [
-            "Inspect",
-            "Install Lense",
-            "Install Liner",
             "Process",
-            "Process Boxes",
-            "Processing",
-            "q",
             "Receive",
-            "Rolling",
-            "Sausage Making",
             "Scrap",
             "Split",
-            "TestOp1",
-            "Transfer",
-            "Wafer Clean"
+            "Transfer"
           ],
           "name": "lotOperationName",
           "type": "String"
         },
         {
           "data": [
-            "#8A8AFF",
-            "#FFCA8A",
-            "#FFCA8A",
-            "#8AFF8A",
             null,
-            "#e539e5",
-            "#b4e539",
-            "#8AFFFF",
-            "",
-            "#AC5F00",
-            "#FF8A8A",
-            "#555555",
-            "#D97700",
-            "#D5D5D5",
-            "#CCFFFF"
+            null,
+            null,
+            null,
+            null
           ],
           "name": "lotOperationColor",
           "type": "String"
@@ -426,17 +297,7 @@
         {
           "data": [
             true,
-            true,
-            true,
-            true,
-            true,
-            true,
             false,
-            false,
-            false,
-            true,
-            true,
-            true,
             true,
             true,
             true
@@ -448,17 +309,7 @@
           "data": [
             true,
             true,
-            true,
-            true,
-            true,
-            true,
             false,
-            true,
-            false,
-            true,
-            false,
-            true,
-            true,
             true,
             true
           ],
@@ -471,16 +322,6 @@
             true,
             true,
             true,
-            true,
-            true,
-            true,
-            true,
-            true,
-            true,
-            true,
-            true,
-            true,
-            true,
             true
           ],
           "name": "enabled",
@@ -488,63 +329,33 @@
         },
         {
           "data": [
-            18,
-            5,
-            5,
-            5,
-            39,
-            39,
-            5,
-            5,
-            5,
-            5,
-            5,
-            5,
-            35,
-            5,
-            5
+            1,
+            1,
+            1,
+            1,
+            1
           ],
           "name": "createdBy",
           "type": "Integer"
         },
         {
           "data": [
-            "JasonZ",
-            "jason",
-            "jason",
-            "jason",
             "SYSTEM",
             "SYSTEM",
-            "jason",
-            "jason",
-            "jason",
-            "jason",
-            "jason",
-            "jason",
-            "srussem",
-            "jason",
-            "jason"
+            "SYSTEM",
+            "SYSTEM",
+            "SYSTEM"
           ],
           "name": "createdByUser",
           "type": "String"
         },
         {
           "data": [
-            1759339742473,
-            1768866440800,
-            1768866459303,
-            1722297600000,
-            1757093703347,
-            1760024150800,
-            1780240021520,
-            1722124800000,
-            1768585842597,
-            1729540221053,
-            1722124800000,
-            1722124800000,
-            1779539493037,
-            1722124800000,
-            1756921392797
+            1794840861573,
+            1794840861573,
+            1794840861573,
+            1794840861573,
+            1794840861573
           ],
           "name": "createdDate",
           "type": "Date"
@@ -554,17 +365,7 @@
             null,
             null,
             null,
-            5,
             null,
-            5,
-            null,
-            5,
-            null,
-            5,
-            5,
-            5,
-            null,
-            5,
             null
           ],
           "name": "changedBy",
@@ -575,17 +376,7 @@
             null,
             null,
             null,
-            "jason",
             null,
-            "jason",
-            null,
-            "jason",
-            null,
-            "jason",
-            "jason",
-            "jason",
-            null,
-            "jason",
             null
           ],
           "name": "changedByUser",
@@ -596,17 +387,7 @@
             null,
             null,
             null,
-            1729574272443,
             null,
-            1780240014923,
-            null,
-            1729562568817,
-            null,
-            1729540779400,
-            1729574251547,
-            1731338146260,
-            null,
-            1731338113053,
             null
           ],
           "name": "changedDate",
@@ -624,245 +405,76 @@
     "security": {
       "config": {
         "allowGuest": "1",
-        "userSource": "default",
-        "userSources": "[\"default\"]"
+        "userSource": "default"
       },
       "userCRUD": {
-        "approveMaintenanceWO": {
+        "approveQualityCheck": {
           "assets": [],
           "enabled": true
         },
-        "approveQualityCheck": {
-          "assets": [
-            "Enterprise 1\\Site 1\\Area 1\\Line 4",
-            "Kanoa Box Co\\Box Plant\\Packaging\\Box Line 3",
-            "Kanoa Box Co\\Box Plant\\Packaging\\Box Line 4",
-            "Kanoa Box Co\\Box Plant\\Packaging\\Box Line 5",
-            "Kanoa Box Co\\Box Plant\\Packaging\\Box Line 6",
-            "Kanoa Foods and Beverages",
-            "Kanoa Industries\\Adelaide Hills\\Assembly",
-            "Kanoa Industries\\Adelaide Hills\\Packaging\\Line 4",
-            "Kanoa Industries\\Pittsburgh Plastics",
-            "Kanoa Industries\\Tacoma\\Production\\Work Center 1",
-            "Kanoa Industries\\Very Very Very Very Long Asset Name ",
-            "rPlanet",
-            "UW Interco"
-          ],
+        "approveWorkOrders": {
+          "assets": [],
           "enabled": true
         },
         "configureAssets": {
-          "assets": [
-            "Enterprise 1\\Site 1\\Area 1\\Line 4",
-            "Kanoa Box Co\\Box Plant\\Packaging\\Box Line 3",
-            "Kanoa Box Co\\Box Plant\\Packaging\\Box Line 4",
-            "Kanoa Box Co\\Box Plant\\Packaging\\Box Line 5",
-            "Kanoa Box Co\\Box Plant\\Packaging\\Box Line 6",
-            "Kanoa Foods and Beverages",
-            "Kanoa Industries\\Adelaide Hills\\Assembly",
-            "Kanoa Industries\\Adelaide Hills\\Packaging\\Line 4",
-            "Kanoa Industries\\Pittsburgh Plastics",
-            "Kanoa Industries\\Tacoma\\Production\\Work Center 1",
-            "Kanoa Industries\\Very Very Very Very Long Asset Name ",
-            "rPlanet",
-            "UW Interco"
-          ],
+          "assets": [],
           "enabled": true
         },
         "configureItems": {
-          "assets": [
-            "Enterprise 1\\Site 1\\Area 1\\Line 4",
-            "Kanoa Box Co\\Box Plant\\Packaging\\Box Line 3",
-            "Kanoa Box Co\\Box Plant\\Packaging\\Box Line 4",
-            "Kanoa Box Co\\Box Plant\\Packaging\\Box Line 5",
-            "Kanoa Box Co\\Box Plant\\Packaging\\Box Line 6",
-            "Kanoa Foods and Beverages",
-            "Kanoa Industries\\Adelaide Hills\\Assembly",
-            "Kanoa Industries\\Adelaide Hills\\Packaging\\Line 4",
-            "Kanoa Industries\\Pittsburgh Plastics",
-            "Kanoa Industries\\Tacoma\\Production\\Work Center 1",
-            "Kanoa Industries\\Very Very Very Very Long Asset Name ",
-            "rPlanet",
-            "UW Interco"
-          ],
+          "assets": [],
           "enabled": true
         },
         "configureLots": {
-          "assets": [
-            "Enterprise 1\\Site 1\\Area 1\\Line 4",
-            "Kanoa Box Co\\Box Plant\\Packaging\\Box Line 3",
-            "Kanoa Box Co\\Box Plant\\Packaging\\Box Line 4",
-            "Kanoa Box Co\\Box Plant\\Packaging\\Box Line 5",
-            "Kanoa Box Co\\Box Plant\\Packaging\\Box Line 6",
-            "Kanoa Foods and Beverages",
-            "Kanoa Industries\\Adelaide Hills\\Assembly",
-            "Kanoa Industries\\Adelaide Hills\\Packaging\\Line 4",
-            "Kanoa Industries\\Pittsburgh Plastics",
-            "Kanoa Industries\\Tacoma\\Production\\Work Center 1",
-            "Kanoa Industries\\Very Very Very Very Long Asset Name ",
-            "rPlanet",
-            "UW Interco"
-          ],
+          "assets": [],
           "enabled": true
         },
-        "configureMaintenanceWO": {
+        "configureMaintenance": {
+          "assets": [],
+          "enabled": true
+        },
+        "configureProcedures": {
           "assets": [],
           "enabled": true
         },
         "configureQuality": {
-          "assets": [
-            "Enterprise 1\\Site 1\\Area 1\\Line 4",
-            "Kanoa Box Co\\Box Plant\\Packaging\\Box Line 3",
-            "Kanoa Box Co\\Box Plant\\Packaging\\Box Line 4",
-            "Kanoa Box Co\\Box Plant\\Packaging\\Box Line 5",
-            "Kanoa Box Co\\Box Plant\\Packaging\\Box Line 6",
-            "Kanoa Foods and Beverages",
-            "Kanoa Industries\\Adelaide Hills\\Assembly",
-            "Kanoa Industries\\Adelaide Hills\\Packaging\\Line 4",
-            "Kanoa Industries\\Pittsburgh Plastics",
-            "Kanoa Industries\\Tacoma\\Production\\Work Center 1",
-            "Kanoa Industries\\Very Very Very Very Long Asset Name ",
-            "rPlanet",
-            "UW Interco"
-          ],
-          "enabled": true
-        },
-        "configureSecurity": {
-          "assets": [
-            "Enterprise 1\\Site 1\\Area 1\\Line 4",
-            "Kanoa Box Co\\Box Plant\\Packaging\\Box Line 3",
-            "Kanoa Box Co\\Box Plant\\Packaging\\Box Line 4",
-            "Kanoa Box Co\\Box Plant\\Packaging\\Box Line 5",
-            "Kanoa Box Co\\Box Plant\\Packaging\\Box Line 6",
-            "Kanoa Foods and Beverages",
-            "Kanoa Industries\\Adelaide Hills\\Assembly",
-            "Kanoa Industries\\Adelaide Hills\\Packaging\\Line 4",
-            "Kanoa Industries\\Pittsburgh Plastics",
-            "Kanoa Industries\\Tacoma\\Production\\Work Center 1",
-            "Kanoa Industries\\Very Very Very Very Long Asset Name ",
-            "rPlanet",
-            "UW Interco"
-          ],
-          "enabled": true
-        },
-        "customFunction": {
           "assets": [],
           "enabled": true
         },
-        "dogWalking": {
-          "assets": [
-            "Enterprise 1\\Site 1\\Area 1\\Line 4",
-            "Kanoa Box Co\\Box Plant\\Packaging\\Box Line 3",
-            "Kanoa Box Co\\Box Plant\\Packaging\\Box Line 4",
-            "Kanoa Box Co\\Box Plant\\Packaging\\Box Line 5",
-            "Kanoa Box Co\\Box Plant\\Packaging\\Box Line 6",
-            "Kanoa Foods and Beverages",
-            "Kanoa Industries\\Adelaide Hills\\Assembly",
-            "Kanoa Industries\\Adelaide Hills\\Packaging\\Line 4",
-            "Kanoa Industries\\Pittsburgh Plastics",
-            "Kanoa Industries\\Tacoma\\Production\\Work Center 1",
-            "Kanoa Industries\\Very Very Very Very Long Asset Name ",
-            "rPlanet",
-            "UW Interco"
-          ],
+        "configureSecurity": {
+          "assets": [],
           "enabled": true
         },
-        "editMaintenanceWO": {
+        "configureWorkOrders": {
           "assets": [],
           "enabled": true
         },
         "editOperations": {
-          "assets": [
-            "Enterprise 1\\Site 1\\Area 1\\Line 4",
-            "Kanoa Box Co\\Box Plant\\Packaging\\Box Line 3",
-            "Kanoa Box Co\\Box Plant\\Packaging\\Box Line 4",
-            "Kanoa Box Co\\Box Plant\\Packaging\\Box Line 5",
-            "Kanoa Box Co\\Box Plant\\Packaging\\Box Line 6",
-            "Kanoa Foods and Beverages",
-            "Kanoa Industries\\Adelaide Hills\\Assembly",
-            "Kanoa Industries\\Adelaide Hills\\Packaging\\Line 4",
-            "Kanoa Industries\\Pittsburgh Plastics",
-            "Kanoa Industries\\Tacoma\\Production\\Work Center 1",
-            "Kanoa Industries\\Very Very Very Very Long Asset Name ",
-            "rPlanet",
-            "UW Interco"
-          ],
+          "assets": [],
           "enabled": true
         },
         "enterQualityCheck": {
-          "assets": [
-            "Enterprise 1\\Site 1\\Area 1\\Line 4",
-            "Kanoa Box Co\\Box Plant\\Packaging\\Box Line 3",
-            "Kanoa Box Co\\Box Plant\\Packaging\\Box Line 4",
-            "Kanoa Box Co\\Box Plant\\Packaging\\Box Line 5",
-            "Kanoa Box Co\\Box Plant\\Packaging\\Box Line 6",
-            "Kanoa Foods and Beverages",
-            "Kanoa Industries\\Adelaide Hills\\Assembly",
-            "Kanoa Industries\\Adelaide Hills\\Packaging\\Line 4",
-            "Kanoa Industries\\Pittsburgh Plastics",
-            "Kanoa Industries\\Tacoma\\Production\\Work Center 1",
-            "Kanoa Industries\\Very Very Very Very Long Asset Name ",
-            "rPlanet",
-            "UW Interco"
-          ],
+          "assets": [],
+          "enabled": true
+        },
+        "enterWorkOrders": {
+          "assets": [],
           "enabled": true
         },
         "isGatewayAdmin": true,
         "operateAssets": {
-          "assets": [
-            "Enterprise 1\\Site 1\\Area 1\\Line 4",
-            "Kanoa Box Co\\Box Plant\\Packaging\\Box Line 3",
-            "Kanoa Box Co\\Box Plant\\Packaging\\Box Line 4",
-            "Kanoa Box Co\\Box Plant\\Packaging\\Box Line 5",
-            "Kanoa Box Co\\Box Plant\\Packaging\\Box Line 6",
-            "Kanoa Foods and Beverages",
-            "Kanoa Industries\\Adelaide Hills\\Assembly",
-            "Kanoa Industries\\Adelaide Hills\\Packaging\\Line 4",
-            "Kanoa Industries\\Pittsburgh Plastics",
-            "Kanoa Industries\\Tacoma\\Production\\Work Center 1",
-            "Kanoa Industries\\Very Very Very Very Long Asset Name ",
-            "rPlanet",
-            "UW Interco"
-          ],
+          "assets": [],
           "enabled": true
         },
         "scheduleOperations": {
-          "assets": [
-            "Enterprise 1\\Site 1\\Area 1\\Line 4",
-            "Kanoa Box Co\\Box Plant\\Packaging\\Box Line 3",
-            "Kanoa Box Co\\Box Plant\\Packaging\\Box Line 4",
-            "Kanoa Box Co\\Box Plant\\Packaging\\Box Line 5",
-            "Kanoa Box Co\\Box Plant\\Packaging\\Box Line 6",
-            "Kanoa Foods and Beverages",
-            "Kanoa Industries\\Adelaide Hills\\Assembly",
-            "Kanoa Industries\\Adelaide Hills\\Packaging\\Line 4",
-            "Kanoa Industries\\Pittsburgh Plastics",
-            "Kanoa Industries\\Tacoma\\Production\\Work Center 1",
-            "Kanoa Industries\\Very Very Very Very Long Asset Name ",
-            "rPlanet",
-            "UW Interco"
-          ],
+          "assets": [],
           "enabled": true
         },
         "scheduleShifts": {
-          "assets": [
-            "Enterprise 1\\Site 1\\Area 1\\Line 4",
-            "Kanoa Box Co\\Box Plant\\Packaging\\Box Line 3",
-            "Kanoa Box Co\\Box Plant\\Packaging\\Box Line 4",
-            "Kanoa Box Co\\Box Plant\\Packaging\\Box Line 5",
-            "Kanoa Box Co\\Box Plant\\Packaging\\Box Line 6",
-            "Kanoa Foods and Beverages",
-            "Kanoa Industries\\Adelaide Hills\\Assembly",
-            "Kanoa Industries\\Adelaide Hills\\Packaging\\Line 4",
-            "Kanoa Industries\\Pittsburgh Plastics",
-            "Kanoa Industries\\Tacoma\\Production\\Work Center 1",
-            "Kanoa Industries\\Very Very Very Very Long Asset Name ",
-            "rPlanet",
-            "UW Interco"
-          ],
+          "assets": [],
           "enabled": true
         }
       },
-      "userId": 18
+      "userId": 4
     }
   },
   "events": {
@@ -1146,6 +758,7 @@
             },
             "position": {
               "basis": "250px",
+              "display": false,
               "shrink": 0
             },
             "propConfig": {
@@ -1226,10 +839,7 @@
               "dropdownOptionStyle": {
                 "classes": "kanoa/font/default"
               },
-              "placeholder": {
-                "text": "Add Operation..."
-              },
-              "showClearIcon": true,
+              "placeholder": {},
               "style": {
                 "classes": "kanoa/font/default"
               }
@@ -1255,7 +865,7 @@
                       "overlayOptOut": true,
                       "transforms": [
                         {
-                          "code": "\t\n\tif value[\u0027canCreate\u0027] or value[\u0027canUpdate\u0027]: return \u0027at\u0027\n\tif value[\u0027lotOperationEventId\u0027]: return \"at %s\"%system.kanoa.utilities.formatPath(self.view.custom.lotOperationEventInfo.lotEventAssetPath, {})\n\treturn \"at\"",
+                          "code": "\t\n\ta \u003d \u0027Receive at\u0027\n\tif value[\u0027canCreate\u0027] or value[\u0027canUpdate\u0027]: return a\n\tif value[\u0027lotOperationEventId\u0027]: return a + \" %s\"%system.kanoa.utilities.formatPath(self.view.custom.lotOperationEventInfo.lotEventAssetPath, {})\n\treturn a",
                           "type": "script"
                         }
                       ],
@@ -1431,7 +1041,7 @@
                   }
                 },
                 "props": {
-                  "formattedValue": "Jun 1, 2026 2:36 PM",
+                  "formattedValue": "Dec 11, 2026 11:36 AM",
                   "style": {
                     "height": "30px"
                   }
@@ -1559,7 +1169,7 @@
                   "overlayOptOut": true,
                   "transforms": [
                     {
-                      "code": "\t\n\treturn value[\u0027canUpdate\u0027]",
+                      "code": "\treturn False\n\treturn value[\u0027canUpdate\u0027]",
                       "type": "script"
                     }
                   ],
@@ -3543,8 +3153,7 @@
                   "tooltip": {
                     "delay": 0,
                     "enabled": true,
-                    "location": "center-right",
-                    "text": "Add Output Lot Event"
+                    "location": "center-right"
                   }
                 },
                 "position": {

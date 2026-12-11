@@ -405,7 +405,7 @@
                 "classes": "kanoa/font/default",
                 "textAlign": "right"
               },
-              "text": "Schedule Date"
+              "text": "Due Date"
             },
             "type": "ia.display.label"
           },
@@ -428,7 +428,7 @@
                   "overlayOptOut": true,
                   "transforms": [
                     {
-                      "code": "\tif value is None: return \u0027Unavailable\u0027\n\ttry:\n\t\tif isinstance(value, basestring):\n\t\t\ttext \u003d value.strip()\n\t\t\tif len(text) \u003e\u003d 16:\n\t\t\t\treturn \u0027%s/%s/%s %s\u0027 % (text[5:7], text[8:10], text[0:4], text[11:16])\n\t\t\treturn text\n\t\treturn system.date.format(value, \u0027MM/dd/yyyy HH:mm\u0027)\n\texcept Exception:\n\t\treturn unicode(value)",
+                      "code": "\tif value is None: return \u0027Unavailable\u0027\n\ttry:\n\t\tdateValue \u003d None\n\t\tif isinstance(value, basestring):\n\t\t\ttext \u003d value.strip()\n\t\t\tif not text: return \u0027Unavailable\u0027\n\t\t\tif len(text) \u003e\u003d 10 and text[4] \u003d\u003d \u0027-\u0027 and text[7] \u003d\u003d \u0027-\u0027:\n\t\t\t\treturn \u0027%s/%s/%s\u0027 % (text[5:7], text[8:10], text[0:4])\n\t\t\treturn text\n\t\tif isinstance(value, (int, long)):\n\t\t\tdateValue \u003d system.date.fromMillis(long(value))\n\t\telse:\n\t\t\tdateValue \u003d value\n\t\ttry:\n\t\t\tclientOffsetMins \u003d system.kanoa.date.getClientOffsetMinsFromGateway(self.session.props.device.timezone.id, dateValue)\n\t\t\tdateValue \u003d system.date.addMinutes(dateValue, -clientOffsetMins)\n\t\texcept Exception:\n\t\t\tpass\n\t\treturn system.date.format(dateValue, \u0027MM/dd/yyyy\u0027)\n\texcept Exception:\n\t\treturn unicode(value)",
                       "type": "script"
                     }
                   ],
@@ -552,7 +552,6 @@
         "props": {
           "params": {
             "lotOperationName": "Receive",
-            "orderNumber": null,
             "serialName": "RCV",
             "value": {
               "lotId": null,
@@ -563,171 +562,6 @@
           "path": "components/lotOperationEditor"
         },
         "type": "ia.display.view"
-      },
-      {
-        "children": [
-          {
-            "meta": {
-              "domId": "flxCntTruckLabel",
-              "name": "flxCntTruckLabel"
-            },
-            "position": {
-              "basis": "65px",
-              "shrink": 0
-            },
-            "props": {
-              "style": {
-                "classes": "kanoa/font/default",
-                "textAlign": "right"
-              },
-              "text": "Receiving Truck"
-            },
-            "type": "ia.display.label"
-          },
-          {
-            "meta": {
-              "domId": "evTreeTruck",
-              "name": "evTreeTruck"
-            },
-            "position": {
-              "grow": 1
-            },
-            "propConfig": {
-              "props.params.values.data": {
-                "binding": {
-                  "config": {
-                    "expression": "1"
-                  },
-                  "transforms": [
-                    {
-                      "code": "\treturn system.kanoa.asset.getAssets({\u0027assetPath\u0027: \u0027Training Plant\\\\Receiving\\\\%\u0027, \u0027assetTypeName\u0027: \u0027Storage Location\u0027, \u0027enabled\u0027: True})",
-                      "type": "script"
-                    }
-                  ],
-                  "type": "expr"
-                }
-              },
-              "props.params.values.path": {
-                "binding": {
-                  "config": {
-                    "path": "view.custom.truckPath"
-                  },
-                  "overlayOptOut": true,
-                  "type": "property"
-                }
-              }
-            },
-            "props": {
-              "params": {
-                "values": {
-                  "msgHandler": "receivingTruckSelected",
-                  "options": {
-                    "dragDrop": false,
-                    "expand": false,
-                    "multiSelect": false,
-                    "showBreadcrumb": true,
-                    "showClear": true,
-                    "showSelectedPath": false
-                  },
-                  "selection": [],
-                  "style": {
-                    "iconColor": "",
-                    "iconPath": null,
-                    "tooltip": null
-                  },
-                  "treePath": null
-                }
-              },
-              "path": "kanoa/core/templates/selectors/tree/selector",
-              "style": {
-                "height": 30
-              }
-            },
-            "type": "ia.display.view"
-          }
-        ],
-        "meta": {
-          "domId": "flxCntTruck",
-          "name": "flxCntTruck"
-        },
-        "position": {
-          "basis": "30px",
-          "shrink": 0
-        },
-        "props": {
-          "style": {
-            "gap": 5,
-            "overflow": "hidden"
-          }
-        },
-        "type": "ia.container.flex"
-      },
-      {
-        "children": [
-          {
-            "meta": {
-              "domId": "flxCntTruckEmptySpacer",
-              "name": "flxCntTruckEmptySpacer"
-            },
-            "position": {
-              "basis": "65px",
-              "shrink": 0
-            },
-            "type": "ia.display.label"
-          },
-          {
-            "meta": {
-              "domId": "flxCntTruckEmptyMessage",
-              "name": "flxCntTruckEmptyMessage"
-            },
-            "position": {
-              "basis": "200px",
-              "grow": 1,
-              "shrink": 0
-            },
-            "props": {
-              "style": {
-                "classes": "kanoa/font/bodySmall",
-                "overflowWrap": "break-word",
-                "whiteSpace": "normal"
-              },
-              "text": "No eligible receiving trucks were found. Ask an administrator to configure enabled Storage Locations in the Receiving area."
-            },
-            "type": "ia.display.label"
-          }
-        ],
-        "meta": {
-          "domId": "flxCntTruckEmpty",
-          "name": "flxCntTruckEmpty"
-        },
-        "position": {
-          "basis": "30px",
-          "shrink": 0
-        },
-        "propConfig": {
-          "position.display": {
-            "binding": {
-              "config": {
-                "path": "view.custom.truckOptions"
-              },
-              "overlayOptOut": true,
-              "transforms": [
-                {
-                  "code": "\treturn len(value or []) \u003d\u003d 0",
-                  "type": "script"
-                }
-              ],
-              "type": "property"
-            }
-          }
-        },
-        "props": {
-          "style": {
-            "gap": 5,
-            "overflow": "hidden"
-          }
-        },
-        "type": "ia.container.flex"
       },
       {
         "children": [
