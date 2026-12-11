@@ -4,6 +4,7 @@
     "errorMessage": "No eligible order was selected. Return to the schedule and select an order.",
     "loading": false,
     "order": {},
+    "orderLotCount": 0,
     "orderNotes": null,
     "receivedQtyKg": 0,
     "result": null,
@@ -41,6 +42,21 @@
       "onChange": {
         "enabled": null,
         "script": "\tresult \u003d self.custom.result\n\tif result and result.get(\u0027status\u0027) in (\u0027SUCCESS\u0027, \u0027TRANSFER_PENDING\u0027):\n\t\treturn\n\tmessage \u003d self.custom.errorMessage\n\tif not message:\n\t\treturn\n\tsystem.kanoa.toast.show({\u0027type\u0027: \u0027error\u0027, \u0027message\u0027: message})\n\tlower \u003d message.lower()\n\tif \u0027uncertain\u0027 in lower or \u0027supervisor\u0027 in lower or \u0027could not load\u0027 in lower or \u0027reconcile\u0027 in lower:\n\t\tsystem.perspective.openPopup(\u0027receivingErrorDetail\u0027, \u0027kanoa/core/templates/displays/messagePopup\u0027, {\u0027text\u0027: message}, title\u003d\u0027Receiving error\u0027, modal\u003dTrue)\n\treturn"
+      },
+      "persistent": true
+    },
+    "custom.orderLotCount": {
+      "binding": {
+        "config": {
+          "path": "view.custom.order.workOrderId"
+        },
+        "transforms": [
+          {
+            "code": "\tif value is None or unicode(value).strip() \u003d\u003d \u0027\u0027:\n\t\treturn 0\n\ttry:\n\t\trows \u003d system.kanoa.lot.getLotEvents({\u0027workOrderId\u0027: int(value), \u0027lotOperationName\u0027: \u0027Receive\u0027, \u0027itemSourceName\u0027: \u0027output\u0027})\n\t\tif rows is None:\n\t\t\treturn 0\n\t\tif hasattr(rows, \u0027rowCount\u0027):\n\t\t\treturn rows.rowCount\n\t\treturn len(rows)\n\texcept Exception as exc:\n\t\tsystem.util.getLogger(\u0027kanoaScripts.receiving\u0027).error(\u0027receiveMaterial orderLotCount failed workOrderId\u003d%s: %s\u0027 % (value, str(exc)))\n\t\treturn 0",
+            "type": "script"
+          }
+        ],
+        "type": "property"
       },
       "persistent": true
     },
@@ -850,7 +866,7 @@
               "component": {
                 "onActionPerformed": {
                   "config": {
-                    "script": "\tif self.view.custom.submitting:\n\t\treturn\n\tif not self.view.custom.order:\n\t\tself.view.custom.errorMessage \u003d \u0027No eligible order was selected. Return to the schedule and select an order.\u0027\n\t\treturn\n\tif self.view.custom.actualQtyKg is None or self.view.custom.truckAssetId is None or self.view.custom.tankAssetId is None:\n\t\tself.view.custom.errorMessage \u003d \u0027Enter an actual quantity and select a receiving truck and destination tank.\u0027\n\t\treturn\n\tmsg \u003d \u0027Confirm receipt of %s kg for order %s?\u0027 % (self.view.custom.actualQtyKg, self.view.custom.order.get(\u0027orderNumber\u0027) or \u0027this order\u0027)\n\tsystem.perspective.openPopup(\u0027receiptConfirmPopup\u0027, \u0027kanoa/core/templates/inputs/confirm\u0027, {\u0027text\u0027: msg, \u0027messageHandler\u0027: \u0027confirmReceiveOrder\u0027}, title\u003d\u0027Confirm receipt\u0027, modal\u003dTrue)\n\treturn"
+                    "script": "\tif self.view.custom.submitting:\n\t\treturn\n\tif not self.view.custom.order or self.view.custom.order.get(\u0027workOrderId\u0027) is None:\n\t\tsystem.kanoa.toast.show({\u0027type\u0027: \u0027warning\u0027, \u0027message\u0027: \u0027No eligible order was selected. Return to the schedule and select an order.\u0027})\n\t\treturn\n\tif self.view.custom.tankAssetId is None:\n\t\tsystem.kanoa.toast.show({\u0027type\u0027: \u0027warning\u0027, \u0027message\u0027: \u0027Select a destination tank.\u0027})\n\t\treturn\n\tsystem.perspective.sendMessage(\u0027confirmReceiveOrder\u0027, {}, scope\u003d\u0027page\u0027)\n\treturn"
                   },
                   "scope": "G",
                   "type": "script"
@@ -865,24 +881,27 @@
               "shrink": 0
             },
             "propConfig": {
+              "position.display": {
+                "binding": {
+                  "config": {
+                    "expression": "{view.custom.orderLotCount} \u003e 0 \u0026\u0026 !isNull({view.custom.tankAssetId})"
+                  },
+                  "type": "expr"
+                }
+              },
               "props.enabled": {
                 "binding": {
                   "config": {
-                    "struct": {
-                      "received": "{view.custom.receivedQtyKg}",
-                      "submitting": "{view.custom.submitting}",
-                      "target": "{view.custom.order.targetQty}"
-                    },
-                    "waitOnAll": true
+                    "path": "view.custom.submitting"
                   },
                   "overlayOptOut": true,
                   "transforms": [
                     {
-                      "code": "\tif value[\u0027submitting\u0027]: return False\n\tif value[\u0027received\u0027] is None: return False\n\ttry:\n\t\ttarget \u003d float(value[\u0027target\u0027])\n\texcept (TypeError, ValueError):\n\t\treturn False\n\tif target \u003c\u003d 0: return False\n\treturn float(value[\u0027received\u0027] or 0) \u003c target",
+                      "code": "\treturn not value",
                       "type": "script"
                     }
                   ],
-                  "type": "expr-struct"
+                  "type": "property"
                 }
               }
             },
@@ -992,7 +1011,14 @@
         {
           "messageType": "confirmReceiveOrder",
           "pageScope": true,
-          "script": "\tfrom threading import RLock\n\tlockKey \u003d \u0027kanoaReceivingSubmit:%s:%s\u0027 % (self.session.props.id, self.view.id)\n\tlock \u003d system.util.getGlobals().setdefault(lockKey, RLock())\n\twith lock:\n\t\tpriorResult \u003d self.view.custom.result\n\t\tif priorResult and priorResult.get(\u0027status\u0027) in (\u0027SUCCESS\u0027, \u0027TRANSFER_PENDING\u0027):\n\t\t\treturn\n\t\tif self.view.custom.submitting:\n\t\t\treturn\n\t\tself.view.custom.submitting \u003d True\n\t\tself.view.custom.loading \u003d True\n\t\ttry:\n\t\t\tworkOrderId \u003d self.view.custom.order.get(\u0027workOrderId\u0027)\n\t\t\tresult \u003d kanoaScripts.custom.ops.receiving.receiveOrder(\n\t\t\t\tworkOrderId,\n\t\t\t\tself.view.custom.actualQtyKg,\n\t\t\t\tself.view.custom.truckAssetId,\n\t\t\t\tself.view.custom.tankAssetId,\n\t\t\t\tself.session.props.auth.user\n\t\t\t)\n\t\t\tself.view.custom.result \u003d result\n\t\t\tself.view.custom.errorMessage \u003d \u0027\u0027 if result.get(\u0027status\u0027) in (\u0027SUCCESS\u0027, \u0027TRANSFER_PENDING\u0027) else result.get(\u0027message\u0027, \u0027\u0027)\n\t\texcept Exception as exc:\n\t\t\tkanoaScripts.custom.ops.receiving.getLogger().error(\u0027Perspective receive handler failed: %s\u0027 % str(exc))\n\t\t\tself.view.custom.errorMessage \u003d \u0027Receipt outcome may be uncertain. Check Pending Transfers or ask a supervisor before retrying.\u0027\n\t\tfinally:\n\t\t\tself.view.custom.submitting \u003d False\n\t\t\tself.view.custom.loading \u003d False\n\treturn",
+          "script": "\tfrom threading import RLock\n\tlockKey \u003d \u0027kanoaReceivingSubmit:%s:%s\u0027 % (self.session.props.id, self.view.id)\n\tlock \u003d system.util.getGlobals().setdefault(lockKey, RLock())\n\twith lock:\n\t\tif self.view.custom.submitting:\n\t\t\treturn\n\t\tself.view.custom.submitting \u003d True\n\t\tself.view.custom.loading \u003d True\n\t\tself.view.custom.errorMessage \u003d \u0027\u0027\n\t\tresult \u003d None\n\t\ttry:\n\t\t\tworkOrderId \u003d (self.view.custom.order or {}).get(\u0027workOrderId\u0027)\n\t\t\tresult \u003d kanoaScripts.custom.ops.receiving.confirmOrderReceipt(\n\t\t\t\tworkOrderId,\n\t\t\t\tself.view.custom.tankAssetId,\n\t\t\t\tself.session.props.auth.user\n\t\t\t)\n\t\texcept Exception as exc:\n\t\t\tkanoaScripts.custom.ops.receiving.getLogger().error(\u0027Perspective confirm handler failed: %s\u0027 % str(exc))\n\t\t\tself.view.custom.errorMessage \u003d \u0027Confirm outcome is uncertain. Check the lots and the order status, or ask a supervisor before retrying.\u0027\n\t\tfinally:\n\t\t\tself.view.custom.submitting \u003d False\n\t\t\tself.view.custom.loading \u003d False\n\tif result is None:\n\t\treturn\n\tif result.get(\u0027status\u0027) \u003d\u003d \u0027SUCCESS\u0027:\n\t\tsystem.kanoa.toast.show({\u0027type\u0027: \u0027success\u0027, \u0027message\u0027: result.get(\u0027message\u0027)})\n\t\tsystem.perspective.navigate(\u0027/\u0027)\n\t\treturn\n\tself.view.custom.errorMessage \u003d result.get(\u0027message\u0027) or \u0027Confirm could not finish.\u0027\n\tself.view.refreshBinding(\u0027custom.orderLotCount\u0027)\n\treturn",
+          "sessionScope": false,
+          "viewScope": false
+        },
+        {
+          "messageType": "lotUpdate",
+          "pageScope": true,
+          "script": "\tself.view.refreshBinding(\u0027custom.orderLotCount\u0027)\n\treturn",
           "sessionScope": false,
           "viewScope": false
         }
