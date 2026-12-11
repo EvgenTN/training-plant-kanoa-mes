@@ -597,44 +597,48 @@ def checkReceiptAttempt(workOrderId, lotName):
 	})
 
 
-def _performTransfer(lotId, truckAssetId, tankAssetId, qty, userId, configuration):
+def _performTransfer(lotId, truckAssetId, tankAssetId, qty, userId, configuration, sourceBasePath='Training Plant\\Receiving'):
 	"""Serialize and perform a transfer of an existing lot.
 
 	Args:
 		lotId (int): Existing Kanoa lot identifier.
-		truckAssetId (int): Current Receiving Storage Location.
+		truckAssetId (int): Current source Storage Location of the lot.
 		tankAssetId (int): Destination Bulk Storage Storage Location.
 		qty (float): Quantity to transfer in kg.
 		userId (int): Authenticated Kanoa user ID.
 		configuration (dict): Resolved operation and item-source IDs.
+		sourceBasePath (str): Area the source must be under. Defaults to Receiving.
 	Returns:
 		dict: Shared transfer outcome.
 	Updated:
 		2026-11-13: Initial implementation.
+		2026-12-11: Added optional sourceBasePath (feature 008).
 	"""
 	lock = _acquireResourceLock('lot:%s' % int(lotId))
 	try:
-		return _performTransferLocked(lotId, truckAssetId, tankAssetId, qty, userId, configuration)
+		return _performTransferLocked(lotId, truckAssetId, tankAssetId, qty, userId, configuration, sourceBasePath)
 	finally:
 		_releaseResourceLock(lock)
 
 
-def _performTransferLocked(lotId, truckAssetId, tankAssetId, qty, userId, configuration):
+def _performTransferLocked(lotId, truckAssetId, tankAssetId, qty, userId, configuration, sourceBasePath='Training Plant\\Receiving'):
 	"""Transfer current lot quantity from one validated asset to another.
 
 	Args:
 		lotId (int): Existing Kanoa lot identifier.
-		truckAssetId (int): Current Receiving Storage Location.
+		truckAssetId (int): Current source Storage Location of the lot.
 		tankAssetId (int): Destination Bulk Storage Storage Location.
 		qty (float): Quantity to transfer in kg.
 		userId (int): Authenticated Kanoa user ID.
 		configuration (dict): Resolved operation and item-source IDs.
+		sourceBasePath (str): Area the source must be under. Defaults to Receiving.
 	Returns:
 		dict: Shared transfer outcome, including recovery state when pending.
 	Updated:
 		2026-11-13: Initial implementation.
+		2026-12-11: Added optional sourceBasePath (feature 008).
 	"""
-	truck = _getEligibleAsset(truckAssetId, 'Training Plant\\Receiving')
+	truck = _getEligibleAsset(truckAssetId, sourceBasePath)
 	tank = _getEligibleAsset(tankAssetId, 'Training Plant\\Bulk Storage')
 	if not truck or not tank:
 		return makeResult('VALIDATION_ERROR', 'The selected truck or tank is no longer eligible. Refresh the asset lists.')
@@ -1000,3 +1004,144 @@ def retryTransfer(lotId, tankAssetId, authUser, truckAssetId=None):
 	getLogger().info('retryTransfer outcome lotId=%s truckAssetId=%s tankAssetId=%s status=%s' %
 		(lotId, truckAssetId, tankAssetId, result['status']))
 	return result
+
+
+def confirmOrderReceipt(workOrderId, tankAssetId, authUser):
+	"""Move every lot of a receiving order into one tank, then close the order.
+
+	The order is closed only when every lot of the order is in the tank. A rerun
+	skips lots already in the tank, so it only retries what is left.
+
+	Args:
+		workOrderId (int): Stable Kanoa production order identifier.
+		tankAssetId (int): Selected Bulk Storage Storage Location.
+		authUser (dict): Authenticated Perspective session user.
+	Returns:
+		dict: Shared result. status is SUCCESS, PARTIAL_TRANSFER, CLOSE_FAILED,
+			ALREADY_CLOSED, NOT_ELIGIBLE, VALIDATION_ERROR, CONFIGURATION_ERROR,
+			AUTHENTICATION_ERROR or ERROR. data holds workOrderId, orderNumber,
+			tankAssetId, tankName, moved, alreadyInTank, notMoved and closed.
+	Updated:
+		2026-12-11: Initial implementation (feature 008).
+	"""
+	try:
+		workOrderId = int(workOrderId)
+		tankAssetId = int(tankAssetId)
+	except (TypeError, ValueError):
+		return makeResult('VALIDATION_ERROR', 'Select an order and a destination tank.')
+	try:
+		userId = getAuthenticatedUserId(authUser)
+	except Exception as exc:
+		return makeResult('AUTHENTICATION_ERROR', str(exc))
+
+	data = {
+		'workOrderId': workOrderId, 'orderNumber': None,
+		'tankAssetId': tankAssetId, 'tankName': None,
+		'moved': [], 'alreadyInTank': [], 'notMoved': [], 'closed': False
+	}
+	lock = _acquireOrderLock(workOrderId)
+	try:
+		try:
+			order = _getOrder(workOrderId)
+			if not order:
+				return makeResult('NOT_ELIGIBLE', 'This order no longer exists. Return to the schedule.', data)
+			data['orderNumber'] = order.get('workOrderName')
+			statusName = order.get('workOrderStatusName')
+			if statusName == 'Closed':
+				data['closed'] = True
+				return makeResult('ALREADY_CLOSED', 'Order %s is already closed. Return to the schedule.' % data['orderNumber'], data)
+			if statusName not in ('Scheduled', 'In Progress'):
+				return makeResult('NOT_ELIGIBLE', 'Order %s is %s and cannot be confirmed. Return to the schedule.' % (data['orderNumber'], statusName), data)
+
+			tank = _getEligibleAsset(tankAssetId, 'Training Plant\\Bulk Storage')
+			if not tank:
+				return makeResult('VALIDATION_ERROR', 'The selected tank is no longer eligible. Select another destination tank.', data)
+			data['tankName'] = tank.get('assetName')
+
+			configurationResult = _getTransferConfiguration()
+			if configurationResult['status'] != 'SUCCESS':
+				return configurationResult
+			configuration = configurationResult['data']
+
+			lots = []
+			seenLots = set()
+			for event in _datasetRows(system.kanoa.lot.getLotEvents({
+				'workOrderId': workOrderId,
+				'lotOperationName': 'Receive',
+				'itemSourceName': 'output'
+			})):
+				lotId = event.get('lotId')
+				if lotId is None or lotId in seenLots:
+					continue
+				seenLots.add(lotId)
+				lots.append((int(lotId), event.get('lotName')))
+			if not lots:
+				return makeResult('VALIDATION_ERROR', 'Order %s has no received lots to confirm.' % data['orderNumber'], data)
+
+			getLogger().info('Confirm start workOrderId=%s tankAssetId=%s lots=%s userId=%s' %
+				(workOrderId, tankAssetId, len(lots), userId))
+
+			for lotId, lotName in lots:
+				positiveRows = []
+				for row in _datasetRows(system.kanoa.lot.getLotActivity({'lotId': lotId, 'hasQty': True})):
+					try:
+						qty = float(row.get('lotEventQty'))
+					except (TypeError, ValueError):
+						continue
+					if qty > 0 and row.get('assetId') is not None:
+						positiveRows.append((int(row.get('assetId')), qty, row))
+				if not positiveRows:
+					data['notMoved'].append({'lotId': lotId, 'lotName': lotName, 'reason': 'no quantity left at any location'})
+					continue
+				sourceRows = [r for r in positiveRows if r[0] != tankAssetId]
+				if not sourceRows:
+					data['alreadyInTank'].append(lotName)
+					continue
+				sourceAssetIds = set()
+				for sourceAssetId, qty, row in sourceRows:
+					if sourceAssetId in sourceAssetIds:
+						continue
+					sourceAssetIds.add(sourceAssetId)
+					result = _performTransfer(lotId, sourceAssetId, tankAssetId, qty, userId, configuration, 'Training Plant')
+					getLogger().info('Confirm transfer workOrderId=%s lotId=%s fromAssetId=%s tankAssetId=%s qty=%s status=%s' %
+						(workOrderId, lotId, sourceAssetId, tankAssetId, qty, result['status']))
+					if result['status'] == 'SUCCESS':
+						data['moved'].append({
+							'lotId': lotId, 'lotName': lotName, 'fromAssetId': sourceAssetId,
+							'fromName': result['data'].get('truckName') or row.get('assetName'), 'quantity': qty
+						})
+					else:
+						data['notMoved'].append({'lotId': lotId, 'lotName': lotName, 'reason': result['message']})
+
+			if data['notMoved']:
+				details = '; '.join(['%s: %s' % (item['lotName'], item['reason']) for item in data['notMoved']])
+				getLogger().warn('Confirm partial workOrderId=%s tankAssetId=%s notMoved=%s' % (workOrderId, tankAssetId, details))
+				return makeResult('PARTIAL_TRANSFER', 'Order %s was not closed. %s lot(s) moved to %s; not moved: %s' %
+					(data['orderNumber'], len(data['moved']), data['tankName'], details), data)
+
+			try:
+				closedId = system.kanoa.utilities.getFieldValue('workOrderStatusId',
+					system.kanoa.order.getProductionOrderStates({'workOrderStatusName': 'Closed'}))
+				if closedId is None:
+					return makeResult('CONFIGURATION_ERROR', 'The Closed order status is missing in Kanoa. The lots are in %s; ask a supervisor to close order %s.' %
+						(data['tankName'], data['orderNumber']), data)
+				system.kanoa.order.updateProductionOrderField(workOrderId, 'workOrderStatusId', closedId, userId)
+			except Exception as exc:
+				getLogger().error('Confirm close failed workOrderId=%s: %s' % (workOrderId, str(exc)))
+			reloaded = _getOrder(workOrderId)
+			if not reloaded or reloaded.get('workOrderStatusName') != 'Closed':
+				getLogger().error('Confirm close not applied workOrderId=%s status=%s' %
+					(workOrderId, reloaded.get('workOrderStatusName') if reloaded else None))
+				return makeResult('CLOSE_FAILED', 'All lots are in %s, but order %s could not be closed. Click Confirm again or ask a supervisor.' %
+					(data['tankName'], data['orderNumber']), data)
+			data['closed'] = True
+			getLogger().info('Confirm outcome workOrderId=%s tankAssetId=%s moved=%s alreadyInTank=%s status=SUCCESS' %
+				(workOrderId, tankAssetId, len(data['moved']), len(data['alreadyInTank'])))
+			alreadyText = ' (%s already there)' % len(data['alreadyInTank']) if data['alreadyInTank'] else ''
+			return makeResult('SUCCESS', '%s lot(s) moved to %s%s. Order %s closed.' %
+				(len(data['moved']), data['tankName'], alreadyText, data['orderNumber']), data)
+		except Exception as exc:
+			getLogger().error('confirmOrderReceipt() failed workOrderId=%s tankAssetId=%s: %s' % (workOrderId, tankAssetId, str(exc)))
+			return makeResult('ERROR', 'Confirm could not finish. Check the lots and the order status before retrying.', data)
+	finally:
+		_releaseResourceLock(lock)

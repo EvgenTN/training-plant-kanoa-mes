@@ -1,0 +1,7 @@
+# Baseline 008 (2026-12-11T15:05:44Z, branch 008-confirm-receipt-close-order @ 4e5853d)
+bc557c6513c8b2f19fb3a8fea76f95f7960b1ccba3b44b5ef13f4974726f69a9  services/ignition/projects/KANOA_SCRIPTS/ignition/script-python/kanoaScripts/custom/ops/receiving/code.py
+dfd8a7de15e21accbb78dbb9f5ff66602b41f4e09ab6db091318b63c9de1aee2  services/ignition/projects/kanoaCustomCore/com.inductiveautomation.perspective/views/training/receiveMaterial/view.json
+0d16a8e376d00e23fdec4ff8a8ac0833df41fc2f416b9e1493e043ef812cd0a5  services/ignition/projects/kanoaCustomCore/com.inductiveautomation.perspective/views/components/lotOperationEditor/view.json
+db1424e247c2fa654466a826d3ee180726796b51a758262831c63c70154a2e44  services/ignition/projects/kanoaCustomCore/com.inductiveautomation.perspective/views/components/outputLotEventEditor/view.json
+git status:
+(clean)
