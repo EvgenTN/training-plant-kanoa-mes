@@ -1,0 +1,7 @@
+# Baseline 010 (2026-12-14T16:42:22+02:00, commit a714a0a)
+
+106be766d86301b3d8f762700f1e281b0848f2f52a34a5aec089e67a9a10a59d  services/ignition/projects/kanoaCustomCore/com.inductiveautomation.perspective/views/training/receiveMaterial/view.json
+0d16a8e376d00e23fdec4ff8a8ac0833df41fc2f416b9e1493e043ef812cd0a5  services/ignition/projects/kanoaCustomCore/com.inductiveautomation.perspective/views/components/lotOperationEditor/view.json
+db1424e247c2fa654466a826d3ee180726796b51a758262831c63c70154a2e44  services/ignition/projects/kanoaCustomCore/com.inductiveautomation.perspective/views/components/outputLotEventEditor/view.json
+
+Round trip through scratchpad/tools/ignjson.py (sorted keys, 2-space indent, Gson escapes, no trailing newline): RM, LOE, OLE byte-identical.

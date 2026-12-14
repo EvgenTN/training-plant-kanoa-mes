@@ -555,6 +555,24 @@
           "basis": "320px"
         },
         "propConfig": {
+          "props.params.itemId": {
+            "binding": {
+              "config": {
+                "path": "view.custom.order.itemId"
+              },
+              "overlayOptOut": true,
+              "type": "property"
+            }
+          },
+          "props.params.itemUnitId": {
+            "binding": {
+              "config": {
+                "path": "view.custom.order.itemUnitId"
+              },
+              "overlayOptOut": true,
+              "type": "property"
+            }
+          },
           "props.params.orderNumber": {
             "binding": {
               "config": {
@@ -576,6 +594,8 @@
         },
         "props": {
           "params": {
+            "itemId": null,
+            "itemUnitId": null,
             "lotOperationName": "Receive",
             "serialName": "RCV",
             "value": {
