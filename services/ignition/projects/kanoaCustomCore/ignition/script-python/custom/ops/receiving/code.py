@@ -15,8 +15,9 @@ def getLogger():
 		Logger: Ignition logger for receiving operations.
 	Updated:
 		2026-11-13: Initial implementation.
+		2026-12-14: Logger renamed after move to kanoaCustomCore.
 	"""
-	return system.util.getLogger('kanoaScripts.receiving')
+	return system.util.getLogger('custom.ops.receiving')
 
 
 def _acquireResourceLock(resourceKey):

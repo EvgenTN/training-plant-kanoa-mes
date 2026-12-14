@@ -1,0 +1,44 @@
+# Baseline 009 (2026-12-14T12:40:12+02:00, commit da7d70d)
+
+## sha256
+6975b71db95165b7278387a14e29477a7e1975dab9f56b33ab9b778d8fa4fbb0  services/ignition/projects/KANOA_SCRIPTS/ignition/script-python/kanoaScripts/custom/ops/receiving/code.py
+1885bf8e4307f1d548d8b8b90fe41ebaa179307527fd231513e5fcaedef72522  services/ignition/projects/KANOA_SCRIPTS/ignition/script-python/kanoaScripts/custom/ops/receiving/resource.json
+9c7b5aab61f8fe73a2711523fd96b9926180c5475e7d06153e1244ddbfb0ea7a  services/ignition/projects/kanoaCustomCore/com.inductiveautomation.perspective/views/training/pendingTransfers/view.json
+41b144c567368792f757db923d2bb30bdcfe8c6023089c05537a70f8372578bb  services/ignition/projects/kanoaCustomCore/com.inductiveautomation.perspective/views/training/receiveMaterial/view.json
+2cf2a834c1d6199c77e603840296f0d4d0b59e2ee83739a217a6632704f7f7e3  services/ignition/projects/kanoaCustomCore/com.inductiveautomation.perspective/views/training/receivingOrdersSchedule/view.json
+2e43d00d7332b6e494e32ec365628aafeb26896f342fe2cd5885c5b4d11db332  services/ignition/projects/kanoaCustomCore/com.inductiveautomation.perspective/views/training/receivingOrdersSchedule_ai_old/view.json
+93e55a8268e592f654b365680907ac496c61cfcaebdbb101e57774e8b3871002  services/ignition/projects/kanoaCustomCore/com.inductiveautomation.perspective/views/views/receivingOrdersSchedule/view.json
+
+## old-path line counts
+services/ignition/projects/kanoaMES/com.inductiveautomation.perspective/views/training/pendingTransfers/view.json:3
+services/ignition/projects/kanoaMES/com.inductiveautomation.perspective/views/training/receiveMaterial/view.json:2
+services/ignition/projects/kanoaMES/com.inductiveautomation.perspective/views/training/receivingOrdersSchedule_ai_old/view.json:4
+services/ignition/projects/kanoaMES/com.inductiveautomation.perspective/views/training/receivingOrdersSchedule/view.json:1
+services/ignition/projects/kanoaCustomCore/com.inductiveautomation.perspective/views/training/pendingTransfers/view.json:3
+services/ignition/projects/kanoaCustomCore/com.inductiveautomation.perspective/views/training/receiveMaterial/view.json:2
+services/ignition/projects/kanoaCustomCore/com.inductiveautomation.perspective/views/training/receivingOrdersSchedule_ai_old/view.json:4
+services/ignition/projects/kanoaCustomCore/com.inductiveautomation.perspective/views/training/receivingOrdersSchedule/view.json:1
+services/ignition/projects/kanoaCustomCore/com.inductiveautomation.perspective/views/views/receivingOrdersSchedule/view.json:1
+
+## kanoaMES training + welcomeWidget files
+services/ignition/projects/kanoaMES/com.inductiveautomation.perspective/views/kanoa/core/dbp/widgets/welcomeWidget/resource.json
+services/ignition/projects/kanoaMES/com.inductiveautomation.perspective/views/kanoa/core/dbp/widgets/welcomeWidget/thumbnail.png
+services/ignition/projects/kanoaMES/com.inductiveautomation.perspective/views/kanoa/core/dbp/widgets/welcomeWidget/view.json
+services/ignition/projects/kanoaMES/com.inductiveautomation.perspective/views/training/pendingTransfers/resource.json
+services/ignition/projects/kanoaMES/com.inductiveautomation.perspective/views/training/pendingTransfers/thumbnail.png
+services/ignition/projects/kanoaMES/com.inductiveautomation.perspective/views/training/pendingTransfers/view.json
+services/ignition/projects/kanoaMES/com.inductiveautomation.perspective/views/training/receiveMaterial/resource.json
+services/ignition/projects/kanoaMES/com.inductiveautomation.perspective/views/training/receiveMaterialSections/operatorInputs/resource.json
+services/ignition/projects/kanoaMES/com.inductiveautomation.perspective/views/training/receiveMaterialSections/operatorInputs/thumbnail.png
+services/ignition/projects/kanoaMES/com.inductiveautomation.perspective/views/training/receiveMaterialSections/operatorInputs/view.json
+services/ignition/projects/kanoaMES/com.inductiveautomation.perspective/views/training/receiveMaterialSections/orderInformation/resource.json
+services/ignition/projects/kanoaMES/com.inductiveautomation.perspective/views/training/receiveMaterialSections/orderInformation/thumbnail.png
+services/ignition/projects/kanoaMES/com.inductiveautomation.perspective/views/training/receiveMaterialSections/orderInformation/view.json
+services/ignition/projects/kanoaMES/com.inductiveautomation.perspective/views/training/receiveMaterial/thumbnail.png
+services/ignition/projects/kanoaMES/com.inductiveautomation.perspective/views/training/receiveMaterial/view.json
+services/ignition/projects/kanoaMES/com.inductiveautomation.perspective/views/training/receivingOrdersSchedule_ai_old/resource.json
+services/ignition/projects/kanoaMES/com.inductiveautomation.perspective/views/training/receivingOrdersSchedule_ai_old/thumbnail.png
+services/ignition/projects/kanoaMES/com.inductiveautomation.perspective/views/training/receivingOrdersSchedule_ai_old/view.json
+services/ignition/projects/kanoaMES/com.inductiveautomation.perspective/views/training/receivingOrdersSchedule/resource.json
+services/ignition/projects/kanoaMES/com.inductiveautomation.perspective/views/training/receivingOrdersSchedule/thumbnail.png
+services/ignition/projects/kanoaMES/com.inductiveautomation.perspective/views/training/receivingOrdersSchedule/view.json
