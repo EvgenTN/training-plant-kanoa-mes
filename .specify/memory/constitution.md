@@ -1,12 +1,15 @@
 <!--
 Sync Impact Report:
-- Version change: 1.0.0 → 1.1.0
-- Modified principles: none (I–V unchanged)
-- Added principles:
-  - VI. Kanoa-First: No Custom Components or Methods (NON-NEGOTIABLE)
+- Version change: 1.1.0 → 1.2.0
+- Modified principles:
+  - II. Respect Ignition Project Boundaries (new client-specific modules and views go in
+    kanoaCustomCore; KANOA_SCRIPTS keeps reusable scripts and vendor hook modules; kanoaCustom
+    listed as a runnable project)
+  - VI. Kanoa-First (approved custom code lives in kanoaCustomCore unless it customizes a
+    vendor-provided hook module in KANOA_SCRIPTS)
 - Modified sections:
-  - Development Workflow & Quality Gates (Kanoa-first gate added to planning, review)
-  - Governance (compliance review now covers the Kanoa-first approval gate)
+  - Development Workflow & Quality Gates (step 3 follows the new location rule)
+- Added principles: none
 - Added sections: none
 - Removed sections: none
 - Templates requiring updates: none; dependent templates resolve this constitution at runtime.
@@ -32,11 +35,14 @@ modules as versioned code rather than opaque local state.
 
 ### II. Respect Ignition Project Boundaries
 
-`KANOA_SCRIPTS` is the shared inheritable project for reusable and client-specific scripts.
-`kanoaAPP` is vendor-managed and explicitly marked "Do not edit this project"; client-specific
-behavior MUST be implemented in `KANOA_SCRIPTS` or in a runnable child project unless an explicit,
-documented exception is approved. The runnable projects `kanoaMES`, `kanoaMobile`, `kanoaTablet`,
-and `kanoaMarquee` inherit from `kanoaAPP`; inherited resources MUST NOT be duplicated. WebDev
+`KANOA_SCRIPTS` is the shared inheritable project for reusable scripts and for the
+vendor-provided `kanoaScripts.custom.*` hook modules, which are customized in place.
+`kanoaAPP` is vendor-managed and explicitly marked "Do not edit this project". New
+client-specific script modules and views MUST be implemented in `kanoaCustomCore`, the
+inheritable client core project, unless an explicit, documented exception is approved. The
+runnable projects `kanoaMES`, `kanoaMobile`, `kanoaTablet`, and `kanoaMarquee` inherit from
+`kanoaAPP`; the runnable project `kanoaCustom` inherits from `kanoaCustomCore`. Inherited
+resources MUST NOT be duplicated. WebDev
 resources MUST enable only the HTTP methods they implement, and any unauthenticated or non-HTTPS
 access MUST be justified in the change description. Third-party modules MUST be treated as
 dependencies; vendor module contents MUST NOT be patched in this repository.
@@ -107,7 +113,7 @@ call Kanoa APIs are configuration, but they MUST NOT hold reusable business logi
 a Kanoa API.
 
 Approved custom code MUST be the minimum necessary, MUST delegate to `system.kanoa.*`, MUST live
-in `KANOA_SCRIPTS` unless it is strictly project-local, MUST follow Principle III conventions, and
+in `kanoaCustomCore` unless it customizes a vendor-provided hook module in `KANOA_SCRIPTS`, MUST follow Principle III conventions, and
 MUST be documented as an explicit deviation. Extending an approved custom component or method
 beyond its documented purpose requires renewed approval.
 
@@ -143,8 +149,8 @@ migrate, which increases drift and regression risk as KanoaMES evolves.
 2. If native capability is insufficient, request explicit approval for each new component or
    method before writing code, and record the approval and its justification in the spec, plan, or
    pull request.
-3. Implement approved reusable or client-specific logic in `KANOA_SCRIPTS` and delegate to
-   `system.kanoa.*`. Do not modify `kanoaAPP` for client-specific behavior without the documented
+3. Implement approved client-specific logic in `kanoaCustomCore`, or in the vendor-provided hook
+   module in `KANOA_SCRIPTS` that it customizes, and delegate to `system.kanoa.*`. Do not modify `kanoaAPP` for client-specific behavior without the documented
    exception required by Principle II.
 4. Export Designer changes completely, including `resource.json`, `config.json`, project metadata,
    and any changed scripts. Do not commit unrelated Designer re-exports.
@@ -180,4 +186,4 @@ Compliance review MUST confirm that every new custom component and method has pr
 approval recorded under Principle VI. Runtime procedures belong in `README.md` and `.env.example`;
 this document defines governance and non-negotiable engineering standards.
 
-**Version**: 1.1.0 | **Ratified**: 2026-11-13 | **Last Amended**: 2026-11-18
+**Version**: 1.2.0 | **Ratified**: 2026-11-13 | **Last Amended**: 2026-12-14
