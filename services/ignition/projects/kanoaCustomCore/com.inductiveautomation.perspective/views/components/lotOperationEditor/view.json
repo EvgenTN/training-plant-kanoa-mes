@@ -490,6 +490,7 @@
   },
   "params": {
     "itemId": null,
+    "itemUnitId": null,
     "lotOperationName": "",
     "orderNumber": null,
     "serialName": "",
@@ -728,6 +729,10 @@
       }
     },
     "params.itemId": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.itemUnitId": {
       "paramDirection": "input",
       "persistent": true
     },
@@ -3151,7 +3156,7 @@
                   "component": {
                     "onActionPerformed": {
                       "config": {
-                        "script": "\t\n\tsystem.perspective.print(\"addLotEvent() called\")\n\tlotOperationEventInfo \u003d self.view.custom.lotOperationEventInfo\n\tassetId \u003d self.view.custom.lotOperationEventInfo.assetId\n\tsystem.perspective.print(\"lotOperationEventInfo.lotId is %s\"%self.view.custom.lotOperationEventInfo.lotId)\n\tlotId \u003d self.view.custom.lotOperationEventInfo.lotId if len(self.view.custom.outputLotEvents.data) \u003d\u003d 0 else None\n\tsystem.perspective.print(\" data len is %s | lotId %s\"%(len(self.view.custom.outputLotEvents.data), lotId))\n\tparams \u003d {\u0027value\u0027: {\"lotEventId\": None, \u0027lotOperationEventId\u0027: lotOperationEventInfo[\u0027lotOperationEventId\u0027], \"lotId\": lotId, \u0027lotOperationId\u0027: lotOperationEventInfo[\u0027lotOperationId\u0027], \u0027assetId\u0027: assetId, \u0027serialName\u0027: self.view.params.serialName, \u0027workOrderName\u0027: self.view.params.orderNumber, \u0027itemId\u0027: self.view.params.itemId}}\n\tsystem.perspective.openPopup(\u0027outputLotEditor\u0027, \u0027components/outputLotEventEditor\u0027, params, title \u003d \u0027Output Lot Event Editor\u0027, resizable\u003dTrue, draggable\u003dTrue, showCloseIcon\u003dTrue)\n\t\n\treturn"
+                        "script": "\t\n\tsystem.perspective.print(\"addLotEvent() called\")\n\tlotOperationEventInfo \u003d self.view.custom.lotOperationEventInfo\n\tassetId \u003d self.view.custom.lotOperationEventInfo.assetId\n\tsystem.perspective.print(\"lotOperationEventInfo.lotId is %s\"%self.view.custom.lotOperationEventInfo.lotId)\n\tlotId \u003d self.view.custom.lotOperationEventInfo.lotId if len(self.view.custom.outputLotEvents.data) \u003d\u003d 0 else None\n\tsystem.perspective.print(\" data len is %s | lotId %s\"%(len(self.view.custom.outputLotEvents.data), lotId))\n\tparams \u003d {\u0027value\u0027: {\"lotEventId\": None, \u0027lotOperationEventId\u0027: lotOperationEventInfo[\u0027lotOperationEventId\u0027], \"lotId\": lotId, \u0027lotOperationId\u0027: lotOperationEventInfo[\u0027lotOperationId\u0027], \u0027assetId\u0027: assetId, \u0027serialName\u0027: self.view.params.serialName, \u0027workOrderName\u0027: self.view.params.orderNumber, \u0027itemId\u0027: self.view.params.itemId, \u0027itemUnitId\u0027: self.view.params.itemUnitId}}\n\tsystem.perspective.openPopup(\u0027outputLotEditor\u0027, \u0027components/outputLotEventEditor\u0027, params, title \u003d \u0027Output Lot Event Editor\u0027, resizable\u003dTrue, draggable\u003dTrue, showCloseIcon\u003dTrue)\n\t\n\treturn"
                       },
                       "scope": "G",
                       "type": "script"
