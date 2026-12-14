@@ -602,8 +602,7 @@
               "lotId": null,
               "lotOperationEventId": null,
               "lotOperationId": null
-            },
-            "workOrderId": null
+            }
           },
           "path": "components/lotOperationEditor"
         },
