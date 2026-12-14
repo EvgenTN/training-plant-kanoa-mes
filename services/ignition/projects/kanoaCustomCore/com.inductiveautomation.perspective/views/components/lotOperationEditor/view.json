@@ -4,24 +4,24 @@
       "assetGroupColor": null,
       "assetGroupId": null,
       "assetGroupName": null,
-      "assetId": null,
-      "assetName": null,
-      "assetPath": null,
-      "assetTypeId": null,
-      "assetTypeName": null,
-      "assetTypePath": null,
-      "displayPath": null,
-      "enabled": null,
-      "iconPath": null,
-      "mobile": null,
-      "oeeEnabled": null,
-      "parentId": null,
-      "path": null,
+      "assetId": 7,
+      "assetName": "TRUCK01",
+      "assetPath": "Training Plant\\Receiving\\TRUCK01",
+      "assetTypeId": 6,
+      "assetTypeName": "Storage Location",
+      "assetTypePath": "enterprise\\site\\area\\Storage Location",
+      "displayPath": "Training Plant \u003e Receiving \u003e TRUCK01",
+      "enabled": true,
+      "iconPath": "material/apps",
+      "mobile": false,
+      "oeeEnabled": false,
+      "parentId": 3,
+      "path": "Training Plant\\Receiving\\TRUCK01",
       "processTypeId": null,
       "processTypeName": null,
       "sortOrder": null,
-      "tagPath": null,
-      "timeZone": null
+      "tagPath": "[Kanoa]/Training Plant/Receiving/TRUCK01",
+      "timeZone": "UTC"
     },
     "display": {
       "allowInputLots": false,
@@ -42,7 +42,7 @@
       "$": [
         "ds",
         192,
-        1796981814068
+        1797261182761
       ],
       "$columns": [
         {
@@ -132,17 +132,17 @@
         },
         {
           "data": [
-            1794840861503,
-            1794840861503,
-            1794840861503,
-            1794840861503,
-            1794840861503,
-            1794903205940,
-            1794840861503,
-            1794840861503,
-            1794840861503,
-            1794840861503,
-            1794840861503
+            1797004033523,
+            1797004033523,
+            1797004033523,
+            1797004033523,
+            1797004033523,
+            1797004785247,
+            1797004033523,
+            1797004033523,
+            1797004033523,
+            1797004033523,
+            1797004033523
           ],
           "name": "createdDate",
           "type": "Date"
@@ -200,17 +200,17 @@
         },
         {
           "data": [
-            "SYSTEM on Nov 16 2026  2:54PM",
-            "SYSTEM on Nov 16 2026  2:54PM",
-            "SYSTEM on Nov 16 2026  2:54PM",
-            "SYSTEM on Nov 16 2026  2:54PM",
-            "SYSTEM on Nov 16 2026  2:54PM",
-            "admin on Nov 17 2026  8:13AM",
-            "SYSTEM on Nov 16 2026  2:54PM",
-            "SYSTEM on Nov 16 2026  2:54PM",
-            "SYSTEM on Nov 16 2026  2:54PM",
-            "SYSTEM on Nov 16 2026  2:54PM",
-            "SYSTEM on Nov 16 2026  2:54PM"
+            "SYSTEM on Dec 11 2026  3:47PM",
+            "SYSTEM on Dec 11 2026  3:47PM",
+            "SYSTEM on Dec 11 2026  3:47PM",
+            "SYSTEM on Dec 11 2026  3:47PM",
+            "SYSTEM on Dec 11 2026  3:47PM",
+            "admin on Dec 11 2026  3:59PM",
+            "SYSTEM on Dec 11 2026  3:47PM",
+            "SYSTEM on Dec 11 2026  3:47PM",
+            "SYSTEM on Dec 11 2026  3:47PM",
+            "SYSTEM on Dec 11 2026  3:47PM",
+            "SYSTEM on Dec 11 2026  3:47PM"
           ],
           "name": "lastUpdated",
           "type": "String"
@@ -219,8 +219,8 @@
     },
     "lotOperationAssetLinks": [],
     "lotOperationEventInfo": {
-      "assetId": null,
-      "assetPath": null,
+      "assetId": 7,
+      "assetPath": "Training Plant\\Receiving\\TRUCK01",
       "changedBy": null,
       "changedByUser": null,
       "changedDate": null,
@@ -249,16 +249,16 @@
         "$": [
           "ts",
           192,
-          1796981814284
+          1797261183034
         ],
-        "$ts": 1796981814082
+        "$ts": 1797261182820
       }
     },
     "lotOperations": {
       "$": [
         "ds",
         192,
-        1796981814074
+        1797261182759
       ],
       "$columns": [
         {
@@ -351,11 +351,11 @@
         },
         {
           "data": [
-            1794840861573,
-            1794840861573,
-            1794840861573,
-            1794840861573,
-            1794840861573
+            1797004033580,
+            1797004033580,
+            1797004033580,
+            1797004033580,
+            1797004033580
           ],
           "name": "createdDate",
           "type": "Date"
@@ -489,6 +489,7 @@
     }
   },
   "params": {
+    "itemId": null,
     "lotOperationName": "",
     "orderNumber": null,
     "serialName": "",
@@ -725,6 +726,10 @@
         ],
         "type": "expr-struct"
       }
+    },
+    "params.itemId": {
+      "paramDirection": "input",
+      "persistent": true
     },
     "params.lotOperationName": {
       "paramDirection": "input",
@@ -1047,7 +1052,7 @@
                   }
                 },
                 "props": {
-                  "formattedValue": "Dec 11, 2026 11:36 AM",
+                  "formattedValue": "Dec 14, 2026 4:13 PM",
                   "style": {
                     "height": "30px"
                   }
@@ -3146,7 +3151,7 @@
                   "component": {
                     "onActionPerformed": {
                       "config": {
-                        "script": "\t\n\tsystem.perspective.print(\"addLotEvent() called\")\n\tlotOperationEventInfo \u003d self.view.custom.lotOperationEventInfo\n\tassetId \u003d self.view.custom.lotOperationEventInfo.assetId\n\tsystem.perspective.print(\"lotOperationEventInfo.lotId is %s\"%self.view.custom.lotOperationEventInfo.lotId)\n\tlotId \u003d self.view.custom.lotOperationEventInfo.lotId if len(self.view.custom.outputLotEvents.data) \u003d\u003d 0 else None\n\tsystem.perspective.print(\" data len is %s | lotId %s\"%(len(self.view.custom.outputLotEvents.data), lotId))\n\tparams \u003d {\u0027value\u0027: {\"lotEventId\": None, \u0027lotOperationEventId\u0027: lotOperationEventInfo[\u0027lotOperationEventId\u0027], \"lotId\": lotId, \u0027lotOperationId\u0027: lotOperationEventInfo[\u0027lotOperationId\u0027], \u0027assetId\u0027: assetId, \u0027serialName\u0027: self.view.params.serialName, \u0027workOrderName\u0027: self.view.params.orderNumber}}\n\tsystem.perspective.openPopup(\u0027outputLotEditor\u0027, \u0027components/outputLotEventEditor\u0027, params, title \u003d \u0027Output Lot Event Editor\u0027, resizable\u003dTrue, draggable\u003dTrue, showCloseIcon\u003dTrue)\n\t\n\treturn"
+                        "script": "\t\n\tsystem.perspective.print(\"addLotEvent() called\")\n\tlotOperationEventInfo \u003d self.view.custom.lotOperationEventInfo\n\tassetId \u003d self.view.custom.lotOperationEventInfo.assetId\n\tsystem.perspective.print(\"lotOperationEventInfo.lotId is %s\"%self.view.custom.lotOperationEventInfo.lotId)\n\tlotId \u003d self.view.custom.lotOperationEventInfo.lotId if len(self.view.custom.outputLotEvents.data) \u003d\u003d 0 else None\n\tsystem.perspective.print(\" data len is %s | lotId %s\"%(len(self.view.custom.outputLotEvents.data), lotId))\n\tparams \u003d {\u0027value\u0027: {\"lotEventId\": None, \u0027lotOperationEventId\u0027: lotOperationEventInfo[\u0027lotOperationEventId\u0027], \"lotId\": lotId, \u0027lotOperationId\u0027: lotOperationEventInfo[\u0027lotOperationId\u0027], \u0027assetId\u0027: assetId, \u0027serialName\u0027: self.view.params.serialName, \u0027workOrderName\u0027: self.view.params.orderNumber, \u0027itemId\u0027: self.view.params.itemId}}\n\tsystem.perspective.openPopup(\u0027outputLotEditor\u0027, \u0027components/outputLotEventEditor\u0027, params, title \u003d \u0027Output Lot Event Editor\u0027, resizable\u003dTrue, draggable\u003dTrue, showCloseIcon\u003dTrue)\n\t\n\treturn"
                       },
                       "scope": "G",
                       "type": "script"

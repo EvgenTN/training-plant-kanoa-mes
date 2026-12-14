@@ -555,6 +555,15 @@
           "basis": "320px"
         },
         "propConfig": {
+          "props.params.itemId": {
+            "binding": {
+              "config": {
+                "path": "view.custom.order.itemId"
+              },
+              "overlayOptOut": true,
+              "type": "property"
+            }
+          },
           "props.params.orderNumber": {
             "binding": {
               "config": {
@@ -582,8 +591,7 @@
               "lotId": null,
               "lotOperationEventId": null,
               "lotOperationId": null
-            },
-            "workOrderId": null
+            }
           },
           "path": "components/lotOperationEditor"
         },

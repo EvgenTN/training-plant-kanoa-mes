@@ -8,7 +8,7 @@
       "$": [
         "ds",
         192,
-        1796906415575
+        1797261152777
       ],
       "$columns": [
         {
@@ -98,17 +98,17 @@
         },
         {
           "data": [
-            1794840861503,
-            1794840861503,
-            1794840861503,
-            1794840861503,
-            1794840861503,
-            1794903205940,
-            1794840861503,
-            1794840861503,
-            1794840861503,
-            1794840861503,
-            1794840861503
+            1797004033523,
+            1797004033523,
+            1797004033523,
+            1797004033523,
+            1797004033523,
+            1797004785247,
+            1797004033523,
+            1797004033523,
+            1797004033523,
+            1797004033523,
+            1797004033523
           ],
           "name": "createdDate",
           "type": "Date"
@@ -166,17 +166,17 @@
         },
         {
           "data": [
-            "SYSTEM on Nov 16 2026  2:54PM",
-            "SYSTEM on Nov 16 2026  2:54PM",
-            "SYSTEM on Nov 16 2026  2:54PM",
-            "SYSTEM on Nov 16 2026  2:54PM",
-            "SYSTEM on Nov 16 2026  2:54PM",
-            "admin on Nov 17 2026  8:13AM",
-            "SYSTEM on Nov 16 2026  2:54PM",
-            "SYSTEM on Nov 16 2026  2:54PM",
-            "SYSTEM on Nov 16 2026  2:54PM",
-            "SYSTEM on Nov 16 2026  2:54PM",
-            "SYSTEM on Nov 16 2026  2:54PM"
+            "SYSTEM on Dec 11 2026  3:47PM",
+            "SYSTEM on Dec 11 2026  3:47PM",
+            "SYSTEM on Dec 11 2026  3:47PM",
+            "SYSTEM on Dec 11 2026  3:47PM",
+            "SYSTEM on Dec 11 2026  3:47PM",
+            "admin on Dec 11 2026  3:59PM",
+            "SYSTEM on Dec 11 2026  3:47PM",
+            "SYSTEM on Dec 11 2026  3:47PM",
+            "SYSTEM on Dec 11 2026  3:47PM",
+            "SYSTEM on Dec 11 2026  3:47PM",
+            "SYSTEM on Dec 11 2026  3:47PM"
           ],
           "name": "lastUpdated",
           "type": "String"
@@ -235,9 +235,9 @@
         "$": [
           "ts",
           192,
-          1796906415610
+          1797261152982
         ],
-        "$ts": 1796906415610
+        "$ts": 1797261152982
       },
       "workOrderId": null,
       "workOrderName": "",
@@ -248,7 +248,7 @@
       "$": [
         "ds",
         192,
-        1796906415573
+        1797261152804
       ],
       "$columns": [
         {
@@ -307,9 +307,9 @@
         },
         {
           "data": [
-            1794840861520,
-            1794840861520,
-            1794840861520
+            1797004033540,
+            1797004033540,
+            1797004033540
           ],
           "name": "createdDate",
           "type": "Date"
@@ -347,7 +347,7 @@
       "$": [
         "ds",
         192,
-        1796906415603
+        1797261153313
       ],
       "$columns": [
         {
@@ -574,7 +574,7 @@
         "overlayOptOut": true,
         "transforms": [
           {
-            "code": "\n\tparamsDict \u003d {\u0027lotEventId\u0027: value[\u0027lotEventId\u0027]} if value[\u0027lotEventId\u0027] else {\u0027lotId\u0027: value[\u0027lotId\u0027] or -1}\n\tlotEventInfo \u003d system.kanoa.utilities.convertDatasetRowToJSON(system.kanoa.lot.getLotEvents(paramsDict),0)\n\t\n\tif lotEventInfo[\u0027itemSourceId\u0027] is None: lotEventInfo[\u0027itemSourceId\u0027] \u003d system.kanoa.utilities.getFieldValue(\u0027itemSourceId\u0027, system.kanoa.item.getItemSource({\u0027itemSourceName\u0027: \u0027output\u0027}))\n\tif lotEventInfo[\u0027lotName\u0027] is None: lotEventInfo[\u0027lotName\u0027] \u003d \u0027\u0027\n\tif lotEventInfo[\u0027comment\u0027] is None: lotEventInfo[\u0027comment\u0027] \u003d \u0027\u0027\n\tif lotEventInfo[\u0027lotEventQty\u0027] is None: lotEventInfo[\u0027lotEventQty\u0027] \u003d 1\n\tif lotEventInfo[\u0027itemUnitId\u0027] is None: lotEventInfo[\u0027itemUnitId\u0027] \u003d system.kanoa.utilities.getFieldValue(\u0027itemUnitId\u0027, system.kanoa.item.getItemUnits({\u0027itemUnitName\u0027: \u0027units\u0027}))\n\tif lotEventInfo[\u0027lotStateId\u0027] is None: lotEventInfo[\u0027lotStateId\u0027] \u003d system.kanoa.utilities.getFieldValue(\u0027lotStateId\u0027, system.kanoa.lot.getLotStates({\u0027lotStateName\u0027: \u0027Ok\u0027}))\n\t\n\tif value[\u0027lotEventId\u0027] is None: lotEventInfo[\u0027lotEventId\u0027] \u003d None\n\tif lotEventInfo[\u0027lotEventId\u0027] is None:\n\t\tlotEventInfo[\u0027assetId\u0027] \u003d self.params.value.assetId\n\t\tlotEventInfo[\u0027assetPath\u0027] \u003d system.kanoa.utilities.getFieldValue(\u0027assetPath\u0027, system.kanoa.asset.getAssets({\u0027assetId\u0027: self.params.value.assetId or -1}))\n\t\t\n\t\t# Optional defaults passed by components/lotOperationEditor (e.g. from training/receiveMaterial).\n\t\t# Absent or empty keys keep the vendor defaults.\n\t\tworkOrderName \u003d value[\u0027workOrderName\u0027] if value.has_key(\u0027workOrderName\u0027) else None\n\t\tif workOrderName is not None and unicode(workOrderName).strip() !\u003d \u0027\u0027 and not lotEventInfo.get(\u0027workOrderName\u0027):\n\t\t\tlotEventInfo[\u0027workOrderName\u0027] \u003d unicode(workOrderName).strip()\n\t\t\n\t\tserialName \u003d value[\u0027serialName\u0027] if value.has_key(\u0027serialName\u0027) else None\n\t\tif serialName:\n\t\t\t# Same preview as a manual ddSerialization selection; the serial is only consumed on save.\n\t\t\tsi \u003d system.kanoa.utilities.convertDatasetRowToJSON(system.kanoa.serial.getSerialNumbers({\u0027serialName\u0027: serialName, \u0027enabled\u0027: True}), 0)\n\t\t\tif si is not None and si[\u0027serialId\u0027] is not None:\n\t\t\t\tlotEventInfo[\u0027lotName\u0027] \u003d \"%s%s%s\"%(si[\u0027prefix\u0027] or \u0027\u0027, str((si[\u0027serialValue\u0027] or 0) + 1).zfill(si[\u0027zfill\u0027] or 0), si[\u0027suffix\u0027] or \u0027\u0027)\n\t\t\t\tlotEventInfo[\u0027lotId\u0027] \u003d None\n\t\n\treturn lotEventInfo",
+            "code": "\n\tparamsDict \u003d {\u0027lotEventId\u0027: value[\u0027lotEventId\u0027]} if value[\u0027lotEventId\u0027] else {\u0027lotId\u0027: value[\u0027lotId\u0027] or -1}\n\tlotEventInfo \u003d system.kanoa.utilities.convertDatasetRowToJSON(system.kanoa.lot.getLotEvents(paramsDict),0)\n\t\n\tif lotEventInfo[\u0027itemSourceId\u0027] is None: lotEventInfo[\u0027itemSourceId\u0027] \u003d system.kanoa.utilities.getFieldValue(\u0027itemSourceId\u0027, system.kanoa.item.getItemSource({\u0027itemSourceName\u0027: \u0027output\u0027}))\n\tif lotEventInfo[\u0027lotName\u0027] is None: lotEventInfo[\u0027lotName\u0027] \u003d \u0027\u0027\n\tif lotEventInfo[\u0027comment\u0027] is None: lotEventInfo[\u0027comment\u0027] \u003d \u0027\u0027\n\tif lotEventInfo[\u0027lotEventQty\u0027] is None: lotEventInfo[\u0027lotEventQty\u0027] \u003d 1\n\tif lotEventInfo[\u0027itemUnitId\u0027] is None: lotEventInfo[\u0027itemUnitId\u0027] \u003d system.kanoa.utilities.getFieldValue(\u0027itemUnitId\u0027, system.kanoa.item.getItemUnits({\u0027itemUnitName\u0027: \u0027units\u0027}))\n\tif lotEventInfo[\u0027lotStateId\u0027] is None: lotEventInfo[\u0027lotStateId\u0027] \u003d system.kanoa.utilities.getFieldValue(\u0027lotStateId\u0027, system.kanoa.lot.getLotStates({\u0027lotStateName\u0027: \u0027Ok\u0027}))\n\t\n\tif value[\u0027lotEventId\u0027] is None: lotEventInfo[\u0027lotEventId\u0027] \u003d None\n\tif lotEventInfo[\u0027lotEventId\u0027] is None:\n\t\tlotEventInfo[\u0027assetId\u0027] \u003d self.params.value.assetId\n\t\tlotEventInfo[\u0027assetPath\u0027] \u003d system.kanoa.utilities.getFieldValue(\u0027assetPath\u0027, system.kanoa.asset.getAssets({\u0027assetId\u0027: self.params.value.assetId or -1}))\n\t\t\n\t\t# Optional defaults passed by components/lotOperationEditor (e.g. from training/receiveMaterial).\n\t\t# Absent or empty keys keep the vendor defaults.\n\t\tworkOrderName \u003d value[\u0027workOrderName\u0027] if value.has_key(\u0027workOrderName\u0027) else None\n\t\tif workOrderName is not None and unicode(workOrderName).strip() !\u003d \u0027\u0027 and not lotEventInfo.get(\u0027workOrderName\u0027):\n\t\t\tlotEventInfo[\u0027workOrderName\u0027] \u003d unicode(workOrderName).strip()\n\t\t\n\t\tserialName \u003d value[\u0027serialName\u0027] if value.has_key(\u0027serialName\u0027) else None\n\t\tif serialName:\n\t\t\t# Same preview as a manual ddSerialization selection; the serial is only consumed on save.\n\t\t\tsi \u003d system.kanoa.utilities.convertDatasetRowToJSON(system.kanoa.serial.getSerialNumbers({\u0027serialName\u0027: serialName, \u0027enabled\u0027: True}), 0)\n\t\t\tif si is not None and si[\u0027serialId\u0027] is not None:\n\t\t\t\tlotEventInfo[\u0027lotName\u0027] \u003d \"%s%s%s\"%(si[\u0027prefix\u0027] or \u0027\u0027, str((si[\u0027serialValue\u0027] or 0) + 1).zfill(si[\u0027zfill\u0027] or 0), si[\u0027suffix\u0027] or \u0027\u0027)\n\t\t\t\tlotEventInfo[\u0027lotId\u0027] \u003d None\n\t\n\t\titemId \u003d value[\u0027itemId\u0027] if value.has_key(\u0027itemId\u0027) else None\n\t\tif itemId:\n\t\t\titemParams \u003d {\u0027itemId\u0027: itemId, \u0027enabled\u0027: True}\n\t\t\tif len(self.view.custom.lotItemLinks) \u003e 0: itemParams[\u0027itemPathList\u0027] \u003d self.view.custom.lotItemLinks\n\t\t\titemInfo \u003d system.kanoa.utilities.convertDatasetRowToJSON(system.kanoa.item.getItems(itemParams), 0)\n\t\t\tif itemInfo is not None and itemInfo[\u0027itemId\u0027] is not None:\n\t\t\t\tlotEventInfo[\u0027itemId\u0027] \u003d itemInfo[\u0027itemId\u0027]\n\t\t\t\tlotEventInfo[\u0027itemPath\u0027] \u003d itemInfo.get(\u0027itemPath\u0027)\n\treturn lotEventInfo",
             "type": "script"
           }
         ],
@@ -1071,6 +1071,15 @@
                   ],
                   "type": "expr"
                 }
+              },
+              "props.params.values.path": {
+                "binding": {
+                  "config": {
+                    "path": "view.custom.lotEventInfo.itemPath"
+                  },
+                  "overlayOptOut": true,
+                  "type": "property"
+                }
               }
             },
             "props": {
@@ -1104,6 +1113,7 @@
               "name": "lblItemPath"
             },
             "position": {
+              "display": false,
               "shrink": 0
             },
             "propConfig": {
@@ -1691,7 +1701,7 @@
               }
             },
             "props": {
-              "formattedValue": "Dec 10, 2026 2:40 PM",
+              "formattedValue": "Dec 14, 2026 4:12 PM",
               "style": {
                 "height": "30px"
               }
