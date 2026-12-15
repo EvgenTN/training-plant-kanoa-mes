@@ -66,6 +66,8 @@ services:
       - ./services/ignition/projects:/usr/local/bin/ignition/data/projects:Z
       - ./services/third-party-modules/Embr-Charts-6.0.1.modl:/usr/local/bin/ignition/user-lib/modules/Embr-Charts-Ignition.modl:Z
       - ./services/third-party-modules/KanoaMES_1.15.11.modl:/usr/local/bin/ignition/user-lib/modules/KanoaMES.modl:Z
+      # Cirrus Link MQTT Engine (client), pinned module file in services/third-party-modules/.
+      - ./services/third-party-modules/MQTT-Engine-signed.modl:/usr/local/bin/ignition/user-lib/modules/MQTT-Engine.modl:Z
 
       # Temporary volume to avoid commissioning
       - ./services/ignition/commissioning.json:/usr/local/bin/ignition/data/commissioning.json:Z
@@ -74,14 +76,16 @@ services:
       IGNITION_EDITION: "standard"
       DISABLE_QUICKSTART: "true"
       ACCEPT_IGNITION_EULA: "Y"
+      # 8.3 treats this as an allowlist of fully-qualified module ids; anything not listed stays disabled.
       GATEWAY_MODULES_ENABLED: |
         com.inductiveautomation.opcua,
         com.inductiveautomation.perspective,
         com.inductiveautomation.webdev,
         com.mussonindustrial.embr.charts,
         com.kanoacon.mes.kanoaMES,
-      ACCEPT_MODULE_LICENSES: com.mussonindustrial.embr.charts,com.kanoacon.mes.kanoaMES
-      ACCEPT_MODULE_CERTS: com.mussonindustrial.embr.charts,com.kanoacon.mes.kanoaMES
+        com.cirruslink.mqtt.engine.gateway
+      ACCEPT_MODULE_LICENSES: com.mussonindustrial.embr.charts,com.kanoacon.mes.kanoaMES,com.cirruslink.mqtt.engine.gateway
+      ACCEPT_MODULE_CERTS: com.mussonindustrial.embr.charts,com.kanoacon.mes.kanoaMES,com.cirruslink.mqtt.engine.gateway
       IGNITION_UID: 0
       IGNITION_GID: 0
     # ---------------------------------------------------------------------------

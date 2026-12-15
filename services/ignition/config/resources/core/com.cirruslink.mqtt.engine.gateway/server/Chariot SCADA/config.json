@@ -1,0 +1,22 @@
+{
+  "cleanSession": true,
+  "enableLegacyStateMessages": false,
+  "enablePrimaryHostSubscriptions": false,
+  "hostnameVerification": true,
+  "includeSparkplugDataTypes": true,
+  "keepAlive": 30,
+  "legacyStateHostnameVerification": true,
+  "password": {
+    "data": {
+      "ciphertext": "P2SyFQ7tgW5RuA",
+      "encrypted_key": "m30kc5vVPJMuhjjpJzr7H_DlKQZt6jSYJAQ_F1kuDDzH79c7ZD26_Q",
+      "iv": "yIyj9KCVBEkqLJ66",
+      "protected": "eyJhbGciOiJBMjU2S1ciLCJlbmMiOiJBMjU2R0NNIiwiaWF0IjoxNzk3MzM4OTY3LCJ6aXAiOiJERUYifQ",
+      "tag": "AOYGly8ieqnR9CfR8pK2Zw"
+    },
+    "type": "Embedded"
+  },
+  "serverSet": "Default Set",
+  "url": "tcp://localhost:1883",
+  "username": "admin"
+}
