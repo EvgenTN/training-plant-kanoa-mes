@@ -9,9 +9,10 @@
   "attributes": {
     "lastModification": {
       "actor": "unknown",
-      "timestamp": "2026-12-15T12:49:27Z"
+      "timestamp": "2026-12-15T20:26:23Z"
     },
     "uuid": "99136c82-32bf-4699-a5bf-2283de7c866a",
-    "lastModificationSignature": "67157f8dc526ac64f3aa9752c9f184fdc92db8bfbeee6754f14e66e69dae9294"
+    "lastModificationSignature": "31ce0517e96b73d8d4ba7b2bf5c4e0d17c723c5d63c6b3b894e63caedd5bc217",
+    "enabled": true
   }
 }

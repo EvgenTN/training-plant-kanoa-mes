@@ -1,22 +1,23 @@
 {
-  "cleanSession": true,
+  "cleanSession": false,
+  "clientId": "kanoa-training-plant-erp",
   "enableLegacyStateMessages": false,
   "enablePrimaryHostSubscriptions": false,
-  "hostnameVerification": true,
+  "hostnameVerification": false,
   "includeSparkplugDataTypes": true,
   "keepAlive": 30,
-  "legacyStateHostnameVerification": true,
+  "legacyStateHostnameVerification": false,
   "password": {
     "data": {
-      "ciphertext": "P2SyFQ7tgW5RuA",
-      "encrypted_key": "m30kc5vVPJMuhjjpJzr7H_DlKQZt6jSYJAQ_F1kuDDzH79c7ZD26_Q",
-      "iv": "yIyj9KCVBEkqLJ66",
-      "protected": "eyJhbGciOiJBMjU2S1ciLCJlbmMiOiJBMjU2R0NNIiwiaWF0IjoxNzk3MzM4OTY3LCJ6aXAiOiJERUYifQ",
-      "tag": "AOYGly8ieqnR9CfR8pK2Zw"
+      "ciphertext": "MMCC7-5rWThxlHyMDCjAArMoeMaZOV5Qt6PbyA8LHAIybw",
+      "encrypted_key": "X0al8PZRxdSQda2BrtQbxEhL0KMOs7psRr_85Juvk9b4c6xr_bBCWQ",
+      "iv": "2kEIiGDl8wUqFiIx",
+      "protected": "eyJhbGciOiJBMjU2S1ciLCJlbmMiOiJBMjU2R0NNIiwiaWF0IjoxNzk3MzY2MzgzLCJ6aXAiOiJERUYifQ",
+      "tag": "2wfWQLm2P-BR13RS09wMvg"
     },
     "type": "Embedded"
   },
   "serverSet": "Default Set",
-  "url": "tcp://localhost:1883",
+  "url": "tcp://mosquitto:1883",
   "username": "admin"
 }

@@ -53,6 +53,21 @@ services:
     networks:
       - default
 
+  # Local MQTT broker for the ERP receiving integration. Internal network only;
+  # credentials are generated from .env at container start (never committed).
+  mosquitto:
+    image: docker.io/library/eclipse-mosquitto:2.0.18
+    restart: unless-stopped
+    environment:
+      MQTT_USERNAME: "${MQTT_USERNAME:?MQTT_USERNAME must be set in .env}"
+      MQTT_PASSWORD: "${MQTT_PASSWORD:?MQTT_PASSWORD must be set in .env}"
+    volumes:
+      - ./services/mosquitto/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro,Z
+      - ./services/mosquitto/entrypoint.sh:/mosquitto/config/entrypoint.sh:ro,Z
+    entrypoint: ["/bin/sh", "/mosquitto/config/entrypoint.sh"]
+    networks:
+      - default
+
   kanoa:
     image: inductiveautomation/ignition:8.3.10
     user: "0:0"
@@ -61,6 +76,8 @@ services:
         condition: service_healthy
       db-init:
         condition: service_completed_successfully
+      mosquitto:
+        condition: service_started
     volumes:
       - ./services/ignition/config:/usr/local/bin/ignition/data/config:Z
       - ./services/ignition/projects:/usr/local/bin/ignition/data/projects:Z
@@ -86,6 +103,19 @@ services:
         com.cirruslink.mqtt.engine.gateway
       ACCEPT_MODULE_LICENSES: com.mussonindustrial.embr.charts,com.kanoacon.mes.kanoaMES,com.cirruslink.mqtt.engine.gateway
       ACCEPT_MODULE_CERTS: com.mussonindustrial.embr.charts,com.kanoacon.mes.kanoaMES,com.cirruslink.mqtt.engine.gateway
+      # ERP MQTT integration settings (read by custom.erp.mqtt via Java System.getenv).
+      MQTT_BROKER_HOST: "${MQTT_BROKER_HOST:-mosquitto}"
+      MQTT_BROKER_PORT: "${MQTT_BROKER_PORT:-1883}"
+      MQTT_USERNAME: "${MQTT_USERNAME:?MQTT_USERNAME must be set in .env}"
+      MQTT_PASSWORD: "${MQTT_PASSWORD:?MQTT_PASSWORD must be set in .env}"
+      MQTT_TLS_ENABLED: "${MQTT_TLS_ENABLED:-false}"
+      MQTT_QOS: "${MQTT_QOS:-1}"
+      MQTT_SERVER_NAME: "${MQTT_SERVER_NAME:-Chariot SCADA}"
+      MQTT_TOPIC_ORDERS: "${MQTT_TOPIC_ORDERS:-training-plant/erp/receiving/orders}"
+      MQTT_TOPIC_CONFIRMATIONS: "${MQTT_TOPIC_CONFIRMATIONS:-training-plant/erp/receiving/confirmations}"
+      MQTT_TOPIC_DLQ: "${MQTT_TOPIC_DLQ:-training-plant/erp/receiving/dlq}"
+      MQTT_DLQ_ENABLED: "${MQTT_DLQ_ENABLED:-true}"
+      MQTT_RETRY_INTERVAL_MS: "${MQTT_RETRY_INTERVAL_MS:-60000}"
       IGNITION_UID: 0
       IGNITION_GID: 0
     # ---------------------------------------------------------------------------
