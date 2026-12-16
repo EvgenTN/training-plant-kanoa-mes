@@ -4,44 +4,32 @@
       "$": [
         "ds",
         192,
-        1795003925989
+        1797422993577
       ],
       "$columns": [
         {
           "data": [
-            1,
-            2,
-            3,
-            4
+            2
           ],
           "name": "workOrderId",
           "type": "Integer"
         },
         {
           "data": [
-            "RCV000001",
-            "RCV000002",
-            "RCV000005",
-            "RCV000003"
+            "RCV-00001"
           ],
           "name": "workOrderName",
           "type": "String"
         },
         {
           "data": [
-            "RCV Corn Syrup",
-            "Sugar Syrup",
-            "RCV000005 Title",
-            "qawer"
+            "RCV-00001"
           ],
           "name": "workOrderTitle",
           "type": "String"
         },
         {
           "data": [
-            1,
-            2,
-            3,
             3
           ],
           "name": "itemId",
@@ -49,9 +37,6 @@
         },
         {
           "data": [
-            "Corn Syrup",
-            "Sugar Syrup",
-            "Vegetable Oil",
             "Vegetable Oil"
           ],
           "name": "itemName",
@@ -59,9 +44,6 @@
         },
         {
           "data": [
-            "Training Plant\\RM\\Liquid\\Corn Syrup",
-            "Training Plant\\RM\\Liquid\\Sugar Syrup",
-            "Training Plant\\RM\\Liquid\\Vegetable Oil",
             "Training Plant\\RM\\Liquid\\Vegetable Oil"
           ],
           "name": "itemPath",
@@ -69,9 +51,6 @@
         },
         {
           "data": [
-            "Bulk Corn Syrup",
-            "Bulk Sugar Syrup",
-            "Bulk Vegetable Oil",
             "Bulk Vegetable Oil"
           ],
           "name": "itemDescription",
@@ -79,9 +58,6 @@
         },
         {
           "data": [
-            11,
-            11,
-            11,
             11
           ],
           "name": "itemUnitId",
@@ -89,9 +65,6 @@
         },
         {
           "data": [
-            "kg",
-            "kg",
-            "kg",
             "kg"
           ],
           "name": "itemUnitName",
@@ -99,9 +72,6 @@
         },
         {
           "data": [
-            null,
-            null,
-            null,
             null
           ],
           "name": "itemColor",
@@ -109,9 +79,6 @@
         },
         {
           "data": [
-            "Liquid",
-            "Liquid",
-            "Liquid",
             "Liquid"
           ],
           "name": "itemClassName",
@@ -119,9 +86,6 @@
         },
         {
           "data": [
-            2,
-            2,
-            2,
             2
           ],
           "name": "parentId",
@@ -129,9 +93,6 @@
         },
         {
           "data": [
-            "Liquid Raw Materials",
-            "Liquid Raw Materials",
-            "Liquid Raw Materials",
             "Liquid Raw Materials"
           ],
           "name": "itemClassDescription",
@@ -139,9 +100,6 @@
         },
         {
           "data": [
-            null,
-            null,
-            null,
             null
           ],
           "name": "itemClassColor",
@@ -149,9 +107,6 @@
         },
         {
           "data": [
-            2,
-            2,
-            2,
             2
           ],
           "name": "modeId",
@@ -159,9 +114,6 @@
         },
         {
           "data": [
-            "Production",
-            "Production",
-            "Production",
             "Production"
           ],
           "name": "modeName",
@@ -169,9 +121,6 @@
         },
         {
           "data": [
-            "Production",
-            "Production",
-            "Production",
             "Production"
           ],
           "name": "modeTypeName",
@@ -179,9 +128,6 @@
         },
         {
           "data": [
-            "#489FE2",
-            "#489FE2",
-            "#489FE2",
             "#489FE2"
           ],
           "name": "modeColor",
@@ -189,19 +135,13 @@
         },
         {
           "data": [
-            20000,
-            30000,
-            11000,
-            12000
+            10000
           ],
           "name": "reqdQty",
           "type": "Double"
         },
         {
           "data": [
-            null,
-            null,
-            null,
             null
           ],
           "name": "schedQty",
@@ -209,9 +149,6 @@
         },
         {
           "data": [
-            null,
-            null,
-            null,
             null
           ],
           "name": "actualQty",
@@ -219,19 +156,13 @@
         },
         {
           "data": [
-            1794783600000,
-            1794783600000,
-            1794870000000,
-            1794870000000
+            1797202800000
           ],
           "name": "dueDate",
           "type": "Date"
         },
         {
           "data": [
-            null,
-            null,
-            null,
             null
           ],
           "name": "assetId",
@@ -239,9 +170,6 @@
         },
         {
           "data": [
-            null,
-            null,
-            null,
             null
           ],
           "name": "assetPath",
@@ -249,9 +177,6 @@
         },
         {
           "data": [
-            5,
-            3,
-            5,
             5
           ],
           "name": "workOrderStatusId",
@@ -259,9 +184,6 @@
         },
         {
           "data": [
-            "Scheduled",
-            "In Progress",
-            "Scheduled",
             "Scheduled"
           ],
           "name": "workOrderStatusName",
@@ -269,9 +191,6 @@
         },
         {
           "data": [
-            true,
-            true,
-            true,
             true
           ],
           "name": "isActive",
@@ -279,9 +198,6 @@
         },
         {
           "data": [
-            true,
-            true,
-            true,
             true
           ],
           "name": "canSchedule",
@@ -289,9 +205,6 @@
         },
         {
           "data": [
-            true,
-            true,
-            true,
             true
           ],
           "name": "canExecute",
@@ -299,9 +212,6 @@
         },
         {
           "data": [
-            "#123456",
-            "#00D9D9",
-            "#123456",
             "#123456"
           ],
           "name": "statusColor",
@@ -309,9 +219,6 @@
         },
         {
           "data": [
-            null,
-            null,
-            null,
             null
           ],
           "name": "note",
@@ -319,9 +226,6 @@
         },
         {
           "data": [
-            null,
-            null,
-            null,
             null
           ],
           "name": "workOrderSourceId",
@@ -329,9 +233,6 @@
         },
         {
           "data": [
-            null,
-            null,
-            null,
             null
           ],
           "name": "workOrderSourceName",
@@ -339,9 +240,6 @@
         },
         {
           "data": [
-            null,
-            null,
-            null,
             null
           ],
           "name": "workOrderSourceImagePath",
@@ -349,9 +247,6 @@
         },
         {
           "data": [
-            4,
-            4,
-            4,
             4
           ],
           "name": "createdBy",
@@ -359,9 +254,6 @@
         },
         {
           "data": [
-            "admin",
-            "admin",
-            "admin",
             "admin"
           ],
           "name": "createdByUser",
@@ -369,19 +261,13 @@
         },
         {
           "data": [
-            1794822645467,
-            1794833505053,
-            1794993715973,
-            1794993781903
+            1797255989690
           ],
           "name": "createdDate",
           "type": "Date"
         },
         {
           "data": [
-            null,
-            null,
-            4,
             null
           ],
           "name": "changedBy",
@@ -389,9 +275,6 @@
         },
         {
           "data": [
-            null,
-            null,
-            "admin",
             null
           ],
           "name": "changedByUser",
@@ -399,9 +282,6 @@
         },
         {
           "data": [
-            null,
-            null,
-            1794993741423,
             null
           ],
           "name": "changedDate",
@@ -413,24 +293,24 @@
       "assetGroupColor": null,
       "assetGroupId": null,
       "assetGroupName": null,
-      "assetId": null,
-      "assetName": null,
-      "assetPath": null,
-      "assetTypeId": null,
-      "assetTypeName": null,
-      "assetTypePath": null,
-      "displayPath": null,
-      "enabled": null,
-      "iconPath": null,
-      "mobile": null,
-      "oeeEnabled": null,
-      "parentId": null,
-      "path": null,
+      "assetId": 7,
+      "assetName": "TRUCK01",
+      "assetPath": "Training Plant\\Receiving\\TRUCK01",
+      "assetTypeId": 6,
+      "assetTypeName": "Storage Location",
+      "assetTypePath": "enterprise\\site\\area\\Storage Location",
+      "displayPath": "Training Plant \u003e Receiving \u003e TRUCK01",
+      "enabled": true,
+      "iconPath": "material/apps",
+      "mobile": false,
+      "oeeEnabled": false,
+      "parentId": 3,
+      "path": "Training Plant\\Receiving\\TRUCK01",
       "processTypeId": null,
       "processTypeName": null,
       "sortOrder": null,
-      "tagPath": null,
-      "timeZone": null
+      "tagPath": "[Kanoa]/Training Plant/Receiving/TRUCK01",
+      "timeZone": "UTC"
     },
     "filter": {
       "autoUpdate": false,
@@ -438,17 +318,17 @@
         "$": [
           "ts",
           192,
-          1795003926341
+          1797422993902
         ],
-        "$ts": 1795302000000
+        "$ts": 1785135600000
       },
       "startDate": {
         "$": [
           "ts",
           192,
-          1795003926341
+          1797422993902
         ],
-        "$ts": 1794697200000
+        "$ts": 1785049200000
       },
       "statusList": [
         "Scheduled",
@@ -467,8 +347,7 @@
     "security": {
       "config": {
         "allowGuest": "1",
-        "userSource": "default",
-        "userSources": "[\"default\"]"
+        "userSource": "default"
       },
       "userCRUD": {
         "approveQualityCheck": {
@@ -544,75 +423,96 @@
         "$": [
           "ds",
           192,
-          1795003937553
+          1797422998840
         ],
         "$columns": [
           {
             "data": [
-              4,
-              3,
-              2,
-              1
+              1013,
+              1012,
+              1011,
+              1010,
+              1008,
+              1004,
+              2
             ],
             "name": "workOrderId",
             "type": "Integer"
           },
           {
             "data": [
-              "RCV000003",
-              "RCV000005",
-              "RCV000002",
-              "RCV000001"
+              "YP-RCV-000001",
+              "TST_RCV_000004",
+              "TST_RCV_000003",
+              "TST_RCV_000002",
+              "TST_RCV_TEST401",
+              "TST_RCV_MULTI1",
+              "RCV-00001"
             ],
             "name": "workOrderName",
             "type": "String"
           },
           {
             "data": [
-              "qawer",
-              "RCV000005 Title",
-              "Sugar Syrup",
-              "RCV Corn Syrup"
+              "Sugar",
+              "Sugar",
+              "Sugar",
+              "Sugar",
+              "CNTRY FEEDS PIG WH LFE PELET 16% 50LB BG",
+              "CNTRY FEEDS PIG WH LFE PELET 16% 50LB BG",
+              "RCV-00001"
             ],
             "name": "workOrderTitle",
             "type": "String"
           },
           {
             "data": [
-              3,
-              3,
-              2,
-              1
+              1003,
+              1003,
+              1003,
+              1003,
+              1002,
+              1002,
+              3
             ],
             "name": "itemId",
             "type": "Integer"
           },
           {
             "data": [
-              "Vegetable Oil",
-              "Vegetable Oil",
-              "Sugar Syrup",
-              "Corn Syrup"
+              "R100SUG1000",
+              "R100SUG1000",
+              "R100SUG1000",
+              "R100SUG1000",
+              "10000000106",
+              "10000000106",
+              "Vegetable Oil"
             ],
             "name": "itemName",
             "type": "String"
           },
           {
             "data": [
-              "Training Plant\\RM\\Liquid\\Vegetable Oil",
-              "Training Plant\\RM\\Liquid\\Vegetable Oil",
-              "Training Plant\\RM\\Liquid\\Sugar Syrup",
-              "Training Plant\\RM\\Liquid\\Corn Syrup"
+              "Training Plant\\RM\\Dry Bulk\\R100SUG1000",
+              "Training Plant\\RM\\Dry Bulk\\R100SUG1000",
+              "Training Plant\\RM\\Dry Bulk\\R100SUG1000",
+              "Training Plant\\RM\\Dry Bulk\\R100SUG1000",
+              "\\10000000106",
+              "\\10000000106",
+              "Training Plant\\RM\\Liquid\\Vegetable Oil"
             ],
             "name": "itemPath",
             "type": "String"
           },
           {
             "data": [
-              "Bulk Vegetable Oil",
-              "Bulk Vegetable Oil",
-              "Bulk Sugar Syrup",
-              "Bulk Corn Syrup"
+              "Sugar",
+              "Sugar",
+              "Sugar",
+              "Sugar",
+              "CNTRY FEEDS PIG WH LFE PELET 16% 50LB BG",
+              "CNTRY FEEDS PIG WH LFE PELET 16% 50LB BG",
+              "Bulk Vegetable Oil"
             ],
             "name": "itemDescription",
             "type": "String"
@@ -622,6 +522,9 @@
               11,
               11,
               11,
+              11,
+              1002,
+              1002,
               11
             ],
             "name": "itemUnitId",
@@ -632,6 +535,9 @@
               "kg",
               "kg",
               "kg",
+              "kg",
+              "LB",
+              "LB",
               "kg"
             ],
             "name": "itemUnitName",
@@ -642,6 +548,9 @@
               null,
               null,
               null,
+              null,
+              null,
+              null,
               null
             ],
             "name": "itemColor",
@@ -649,9 +558,12 @@
           },
           {
             "data": [
-              "Liquid",
-              "Liquid",
-              "Liquid",
+              "Dry Bulk",
+              "Dry Bulk",
+              "Dry Bulk",
+              "Dry Bulk",
+              null,
+              null,
               "Liquid"
             ],
             "name": "itemClassName",
@@ -662,6 +574,9 @@
               2,
               2,
               2,
+              2,
+              null,
+              null,
               2
             ],
             "name": "parentId",
@@ -669,9 +584,12 @@
           },
           {
             "data": [
-              "Liquid Raw Materials",
-              "Liquid Raw Materials",
-              "Liquid Raw Materials",
+              "Dry Bulk Raw Materials",
+              "Dry Bulk Raw Materials",
+              "Dry Bulk Raw Materials",
+              "Dry Bulk Raw Materials",
+              null,
+              null,
               "Liquid Raw Materials"
             ],
             "name": "itemClassDescription",
@@ -679,6 +597,9 @@
           },
           {
             "data": [
+              null,
+              null,
+              null,
               null,
               null,
               null,
@@ -692,6 +613,9 @@
               2,
               2,
               2,
+              2,
+              2,
+              2,
               2
             ],
             "name": "modeId",
@@ -699,6 +623,9 @@
           },
           {
             "data": [
+              "Production",
+              "Production",
+              "Production",
               "Production",
               "Production",
               "Production",
@@ -712,6 +639,9 @@
               "Production",
               "Production",
               "Production",
+              "Production",
+              "Production",
+              "Production",
               "Production"
             ],
             "name": "modeTypeName",
@@ -722,6 +652,9 @@
               "#489FE2",
               "#489FE2",
               "#489FE2",
+              "#489FE2",
+              "#489FE2",
+              "#489FE2",
               "#489FE2"
             ],
             "name": "modeColor",
@@ -729,16 +662,22 @@
           },
           {
             "data": [
-              12000,
-              11000,
-              30000,
-              20000
+              10000,
+              10000,
+              10000,
+              10000,
+              2327,
+              2327,
+              10000
             ],
             "name": "reqdQty",
             "type": "Double"
           },
           {
             "data": [
+              null,
+              null,
+              null,
               null,
               null,
               null,
@@ -752,6 +691,9 @@
               null,
               null,
               null,
+              null,
+              null,
+              null,
               null
             ],
             "name": "actualQty",
@@ -759,16 +701,22 @@
           },
           {
             "data": [
-              1794870000000,
-              1794870000000,
-              1794783600000,
-              1794783600000
+              1597404811000,
+              1597404811000,
+              1597404811000,
+              1597404811000,
+              1597404811000,
+              1597404811000,
+              1797202800000
             ],
             "name": "dueDate",
             "type": "Date"
           },
           {
             "data": [
+              null,
+              null,
+              null,
               null,
               null,
               null,
@@ -782,6 +730,9 @@
               null,
               null,
               null,
+              null,
+              null,
+              null,
               null
             ],
             "name": "assetPath",
@@ -791,7 +742,10 @@
             "data": [
               5,
               5,
-              3,
+              5,
+              5,
+              5,
+              5,
               5
             ],
             "name": "workOrderStatusId",
@@ -801,7 +755,10 @@
             "data": [
               "Scheduled",
               "Scheduled",
-              "In Progress",
+              "Scheduled",
+              "Scheduled",
+              "Scheduled",
+              "Scheduled",
               "Scheduled"
             ],
             "name": "workOrderStatusName",
@@ -809,6 +766,9 @@
           },
           {
             "data": [
+              true,
+              true,
+              true,
               true,
               true,
               true,
@@ -822,6 +782,9 @@
               true,
               true,
               true,
+              true,
+              true,
+              true,
               true
             ],
             "name": "canSchedule",
@@ -829,6 +792,9 @@
           },
           {
             "data": [
+              true,
+              true,
+              true,
               true,
               true,
               true,
@@ -841,7 +807,10 @@
             "data": [
               "#123456",
               "#123456",
-              "#00D9D9",
+              "#123456",
+              "#123456",
+              "#123456",
+              "#123456",
               "#123456"
             ],
             "name": "statusColor",
@@ -852,6 +821,9 @@
               null,
               null,
               null,
+              null,
+              null,
+              null,
               null
             ],
             "name": "note",
@@ -859,9 +831,12 @@
           },
           {
             "data": [
-              null,
-              null,
-              null,
+              1002,
+              1002,
+              1002,
+              1002,
+              1002,
+              1002,
               null
             ],
             "name": "workOrderSourceId",
@@ -869,9 +844,12 @@
           },
           {
             "data": [
-              null,
-              null,
-              null,
+              "ERP_MQTT",
+              "ERP_MQTT",
+              "ERP_MQTT",
+              "ERP_MQTT",
+              "ERP_MQTT",
+              "ERP_MQTT",
               null
             ],
             "name": "workOrderSourceName",
@@ -882,6 +860,9 @@
               null,
               null,
               null,
+              null,
+              null,
+              null,
               null
             ],
             "name": "workOrderSourceImagePath",
@@ -889,9 +870,12 @@
           },
           {
             "data": [
-              4,
-              4,
-              4,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
               4
             ],
             "name": "createdBy",
@@ -899,9 +883,12 @@
           },
           {
             "data": [
-              "admin",
-              "admin",
-              "admin",
+              "SYSTEM",
+              "SYSTEM",
+              "SYSTEM",
+              "SYSTEM",
+              "SYSTEM",
+              "SYSTEM",
               "admin"
             ],
             "name": "createdByUser",
@@ -909,10 +896,13 @@
           },
           {
             "data": [
-              1794993781903,
-              1794993715973,
-              1794833505053,
-              1794822645467
+              1797419562690,
+              1797419379253,
+              1797418563200,
+              1797418327490,
+              1797417410410,
+              1797348962300,
+              1797255989690
             ],
             "name": "createdDate",
             "type": "Date"
@@ -920,7 +910,10 @@
           {
             "data": [
               null,
-              4,
+              null,
+              null,
+              null,
+              null,
               null,
               null
             ],
@@ -930,7 +923,10 @@
           {
             "data": [
               null,
-              "admin",
+              null,
+              null,
+              null,
+              null,
               null,
               null
             ],
@@ -940,7 +936,10 @@
           {
             "data": [
               null,
-              1794993741423,
+              null,
+              null,
+              null,
+              null,
               null,
               null
             ],
@@ -950,42 +949,17 @@
         ]
       },
       "selection": {
-        "col": "workOrderTitle",
-        "data": [
-          {
-            "actualQty": null,
-            "assetPath": null,
-            "changedByUser": null,
-            "changedDate": null,
-            "createdByUser": "admin",
-            "createdDate": "Mon Nov 16 2026 10:50:45 GMT+0100 (Central European Standard Time)",
-            "dueDate": "Mon Nov 16 2026 00:00:00 GMT+0100 (Central European Standard Time)",
-            "itemColor": null,
-            "itemDescription": "Bulk Corn Syrup",
-            "itemName": "Corn Syrup",
-            "itemUnitName": "kg",
-            "lastUpdated": "Mon Nov 16 2026 10:50:45 GMT+0100 (Central European Standard Time)",
-            "modeName": "Production",
-            "note": null,
-            "reqdQty": 20000,
-            "schedQty": null,
-            "workOrderId": 1,
-            "workOrderName": "RCV000001",
-            "workOrderSourceImagePath": null,
-            "workOrderSourceName": null,
-            "workOrderStatusName": "Scheduled",
-            "workOrderTitle": "RCV Corn Syrup"
-          }
-        ],
-        "row": 3
+        "col": null,
+        "data": [],
+        "row": null
       }
     },
     "userAction": {
-      "canConfirm": true,
+      "canConfirm": false,
       "canCreate": true,
-      "canDelete": true,
+      "canDelete": false,
       "canRead": true,
-      "canUpdate": true
+      "canUpdate": false
     }
   },
   "events": {
@@ -1266,7 +1240,7 @@
             "props": {
               "params": {
                 "dates": {
-                  "selectedRange": "This Week"
+                  "selectedRange": "Today"
                 },
                 "value": {
                   "display": {
@@ -2689,7 +2663,7 @@
                         "style": {
                           "classes": "kanoa/font/default"
                         },
-                        "title": ""
+                        "title": "Order Number"
                       },
                       "justify": "center",
                       "number": "value",
@@ -2734,7 +2708,7 @@
                       },
                       "viewParams": {},
                       "viewPath": "",
-                      "visible": false,
+                      "visible": true,
                       "width": ""
                     },
                     {

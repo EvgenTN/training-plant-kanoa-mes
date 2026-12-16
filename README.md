@@ -249,6 +249,23 @@ only marked sent after the payload is observed back on a loopback
 subscription to the confirmations topic (see below); unconfirmed publishes
 stay pending and are retried with the same `MessageID`.
 
+**Creating a test receiving order (local dev):**
+
+`tools/create-receiving-order.sh <order-number>` publishes the template in
+`specs/011-mqtt-erp-receiving/contracts/receivesched-template.xml` to the
+orders topic with the order number replaced by the argument:
+
+```bash
+./tools/create-receiving-order.sh TST_RCV_000004
+```
+
+Use a fresh order number on every run — reusing one logs
+`duplicate recognized` instead of creating a new order. All other values
+(material, quantity, unit) come from the template file as-is, so adjust the
+template copy first if you need different test data. Watch
+`podman logs -f training-plant-kanoa-mes_kanoa_1 | grep Inbound` (or
+`docker compose logs -f kanoa`) for the `Inbound outcome ... SUCCESS` line.
+
 **Cirrus Engine setup (version-controlled):**
 
 - Server `Chariot SCADA` → `tcp://mosquitto:1883`, server set `Default Set`:

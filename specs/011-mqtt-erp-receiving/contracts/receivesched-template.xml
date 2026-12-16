@@ -20,7 +20,7 @@
     <ReceivingOrderHeader_Row>
       <MessageID>76af9520-67ff-11e8-9c4a-c0ee0a0c963d</MessageID>
       <Status>CRT</Status>
-      <RcvngOrderNum>TST_RCV_227113331</RcvngOrderNum>
+      <RcvngOrderNum>TST_RCV_000001</RcvngOrderNum>
       <RcvngOrderType>PO</RcvngOrderType>
       <DeliveryOrderNum />
       <ReceivingPoint />
@@ -70,15 +70,15 @@
       <MessageID>76af9520-67ff-11e8-9c4a-c0ee0a0c963d</MessageID>
       <DeliveryOrderNum>1813842150</DeliveryOrderNum>
       <DeliveryOrderItem>000010</DeliveryOrderItem>
-      <RcvngOrderNum>TST_RCV_227113331</RcvngOrderNum>
+      <RcvngOrderNum>TST_RCV_000001</RcvngOrderNum>
       <RcvngOrderItemNum>00010</RcvngOrderItemNum>
-      <ActualDeliveredSalesQuantity>2327</ActualDeliveredSalesQuantity>
-      <SalesUOM>LB</SalesUOM>
-      <SAPMaterialNum>10000000106</SAPMaterialNum>
-      <PurchaseOrderMaterialDescription>CNTRY FEEDS PIG WH LFE PELET 16% 50LB BG</PurchaseOrderMaterialDescription>
-      <Plant>1ADQ</Plant>
-      <StorageLocation>C111</StorageLocation>
-      <SAPBatchID>Batch123</SAPBatchID>
+      <ActualDeliveredSalesQuantity>10000</ActualDeliveredSalesQuantity>
+      <SalesUOM>KG</SalesUOM>
+      <SAPMaterialNum>R100SUG1000</SAPMaterialNum>
+      <PurchaseOrderMaterialDescription>Sugar</PurchaseOrderMaterialDescription>
+      <Plant>PlantCode</Plant>
+      <StorageLocation>C100</StorageLocation>
+      <SAPBatchID>ERPLOT_TST_RCV_000001</SAPBatchID>
       <TransportationGroup>0005</TransportationGroup>
       <ManufacturingDate />
       <ShelfLifeExpiryDate />
@@ -94,10 +94,10 @@
       <CarrierId>T01</CarrierId>
       <CarrierName>SAVTT24</CarrierName>
       <MeansOfTransport />
-      <ItemDeliveryDate>20200814</ItemDeliveryDate>
+      <ItemDeliveryDate>20270120</ItemDeliveryDate>
       <ModeOfTransport />
       <ItemStatus>098</ItemStatus>
-      <GoodsReceivedQty>100500.5555</GoodsReceivedQty>
+      <GoodsReceivedQty></GoodsReceivedQty>
       <ReturnItem>1</ReturnItem>
       <DeliveryComplete>0</DeliveryComplete>
     </ReceivingOrderItems_Row>
