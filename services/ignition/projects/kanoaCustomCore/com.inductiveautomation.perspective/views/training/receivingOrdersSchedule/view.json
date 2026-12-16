@@ -4,7 +4,7 @@
       "$": [
         "ds",
         192,
-        1797422993577
+        1797423522366
       ],
       "$columns": [
         {
@@ -293,24 +293,24 @@
       "assetGroupColor": null,
       "assetGroupId": null,
       "assetGroupName": null,
-      "assetId": 7,
-      "assetName": "TRUCK01",
-      "assetPath": "Training Plant\\Receiving\\TRUCK01",
-      "assetTypeId": 6,
-      "assetTypeName": "Storage Location",
-      "assetTypePath": "enterprise\\site\\area\\Storage Location",
-      "displayPath": "Training Plant \u003e Receiving \u003e TRUCK01",
-      "enabled": true,
-      "iconPath": "material/apps",
-      "mobile": false,
-      "oeeEnabled": false,
-      "parentId": 3,
-      "path": "Training Plant\\Receiving\\TRUCK01",
+      "assetId": null,
+      "assetName": null,
+      "assetPath": null,
+      "assetTypeId": null,
+      "assetTypeName": null,
+      "assetTypePath": null,
+      "displayPath": null,
+      "enabled": null,
+      "iconPath": null,
+      "mobile": null,
+      "oeeEnabled": null,
+      "parentId": null,
+      "path": null,
       "processTypeId": null,
       "processTypeName": null,
       "sortOrder": null,
-      "tagPath": "[Kanoa]/Training Plant/Receiving/TRUCK01",
-      "timeZone": "UTC"
+      "tagPath": null,
+      "timeZone": null
     },
     "filter": {
       "autoUpdate": false,
@@ -318,7 +318,7 @@
         "$": [
           "ts",
           192,
-          1797422993902
+          1797423522603
         ],
         "$ts": 1785135600000
       },
@@ -326,7 +326,7 @@
         "$": [
           "ts",
           192,
-          1797422993902
+          1797423522603
         ],
         "$ts": 1785049200000
       },
@@ -423,526 +423,206 @@
         "$": [
           "ds",
           192,
-          1797422998840
+          1797423529793
         ],
         "$columns": [
           {
-            "data": [
-              1013,
-              1012,
-              1011,
-              1010,
-              1008,
-              1004,
-              2
-            ],
+            "data": [],
             "name": "workOrderId",
             "type": "Integer"
           },
           {
-            "data": [
-              "YP-RCV-000001",
-              "TST_RCV_000004",
-              "TST_RCV_000003",
-              "TST_RCV_000002",
-              "TST_RCV_TEST401",
-              "TST_RCV_MULTI1",
-              "RCV-00001"
-            ],
+            "data": [],
             "name": "workOrderName",
             "type": "String"
           },
           {
-            "data": [
-              "Sugar",
-              "Sugar",
-              "Sugar",
-              "Sugar",
-              "CNTRY FEEDS PIG WH LFE PELET 16% 50LB BG",
-              "CNTRY FEEDS PIG WH LFE PELET 16% 50LB BG",
-              "RCV-00001"
-            ],
+            "data": [],
             "name": "workOrderTitle",
             "type": "String"
           },
           {
-            "data": [
-              1003,
-              1003,
-              1003,
-              1003,
-              1002,
-              1002,
-              3
-            ],
+            "data": [],
             "name": "itemId",
             "type": "Integer"
           },
           {
-            "data": [
-              "R100SUG1000",
-              "R100SUG1000",
-              "R100SUG1000",
-              "R100SUG1000",
-              "10000000106",
-              "10000000106",
-              "Vegetable Oil"
-            ],
+            "data": [],
             "name": "itemName",
             "type": "String"
           },
           {
-            "data": [
-              "Training Plant\\RM\\Dry Bulk\\R100SUG1000",
-              "Training Plant\\RM\\Dry Bulk\\R100SUG1000",
-              "Training Plant\\RM\\Dry Bulk\\R100SUG1000",
-              "Training Plant\\RM\\Dry Bulk\\R100SUG1000",
-              "\\10000000106",
-              "\\10000000106",
-              "Training Plant\\RM\\Liquid\\Vegetable Oil"
-            ],
+            "data": [],
             "name": "itemPath",
             "type": "String"
           },
           {
-            "data": [
-              "Sugar",
-              "Sugar",
-              "Sugar",
-              "Sugar",
-              "CNTRY FEEDS PIG WH LFE PELET 16% 50LB BG",
-              "CNTRY FEEDS PIG WH LFE PELET 16% 50LB BG",
-              "Bulk Vegetable Oil"
-            ],
+            "data": [],
             "name": "itemDescription",
             "type": "String"
           },
           {
-            "data": [
-              11,
-              11,
-              11,
-              11,
-              1002,
-              1002,
-              11
-            ],
+            "data": [],
             "name": "itemUnitId",
             "type": "Integer"
           },
           {
-            "data": [
-              "kg",
-              "kg",
-              "kg",
-              "kg",
-              "LB",
-              "LB",
-              "kg"
-            ],
+            "data": [],
             "name": "itemUnitName",
             "type": "String"
           },
           {
-            "data": [
-              null,
-              null,
-              null,
-              null,
-              null,
-              null,
-              null
-            ],
+            "data": [],
             "name": "itemColor",
             "type": "String"
           },
           {
-            "data": [
-              "Dry Bulk",
-              "Dry Bulk",
-              "Dry Bulk",
-              "Dry Bulk",
-              null,
-              null,
-              "Liquid"
-            ],
+            "data": [],
             "name": "itemClassName",
             "type": "String"
           },
           {
-            "data": [
-              2,
-              2,
-              2,
-              2,
-              null,
-              null,
-              2
-            ],
+            "data": [],
             "name": "parentId",
             "type": "Integer"
           },
           {
-            "data": [
-              "Dry Bulk Raw Materials",
-              "Dry Bulk Raw Materials",
-              "Dry Bulk Raw Materials",
-              "Dry Bulk Raw Materials",
-              null,
-              null,
-              "Liquid Raw Materials"
-            ],
+            "data": [],
             "name": "itemClassDescription",
             "type": "String"
           },
           {
-            "data": [
-              null,
-              null,
-              null,
-              null,
-              null,
-              null,
-              null
-            ],
+            "data": [],
             "name": "itemClassColor",
             "type": "String"
           },
           {
-            "data": [
-              2,
-              2,
-              2,
-              2,
-              2,
-              2,
-              2
-            ],
+            "data": [],
             "name": "modeId",
             "type": "Integer"
           },
           {
-            "data": [
-              "Production",
-              "Production",
-              "Production",
-              "Production",
-              "Production",
-              "Production",
-              "Production"
-            ],
+            "data": [],
             "name": "modeName",
             "type": "String"
           },
           {
-            "data": [
-              "Production",
-              "Production",
-              "Production",
-              "Production",
-              "Production",
-              "Production",
-              "Production"
-            ],
+            "data": [],
             "name": "modeTypeName",
             "type": "String"
           },
           {
-            "data": [
-              "#489FE2",
-              "#489FE2",
-              "#489FE2",
-              "#489FE2",
-              "#489FE2",
-              "#489FE2",
-              "#489FE2"
-            ],
+            "data": [],
             "name": "modeColor",
             "type": "String"
           },
           {
-            "data": [
-              10000,
-              10000,
-              10000,
-              10000,
-              2327,
-              2327,
-              10000
-            ],
+            "data": [],
             "name": "reqdQty",
             "type": "Double"
           },
           {
-            "data": [
-              null,
-              null,
-              null,
-              null,
-              null,
-              null,
-              null
-            ],
+            "data": [],
             "name": "schedQty",
             "type": "Integer"
           },
           {
-            "data": [
-              null,
-              null,
-              null,
-              null,
-              null,
-              null,
-              null
-            ],
+            "data": [],
             "name": "actualQty",
             "type": "Integer"
           },
           {
-            "data": [
-              1597404811000,
-              1597404811000,
-              1597404811000,
-              1597404811000,
-              1597404811000,
-              1597404811000,
-              1797202800000
-            ],
+            "data": [],
             "name": "dueDate",
             "type": "Date"
           },
           {
-            "data": [
-              null,
-              null,
-              null,
-              null,
-              null,
-              null,
-              null
-            ],
+            "data": [],
             "name": "assetId",
             "type": "Integer"
           },
           {
-            "data": [
-              null,
-              null,
-              null,
-              null,
-              null,
-              null,
-              null
-            ],
+            "data": [],
             "name": "assetPath",
             "type": "String"
           },
           {
-            "data": [
-              5,
-              5,
-              5,
-              5,
-              5,
-              5,
-              5
-            ],
+            "data": [],
             "name": "workOrderStatusId",
             "type": "Integer"
           },
           {
-            "data": [
-              "Scheduled",
-              "Scheduled",
-              "Scheduled",
-              "Scheduled",
-              "Scheduled",
-              "Scheduled",
-              "Scheduled"
-            ],
+            "data": [],
             "name": "workOrderStatusName",
             "type": "String"
           },
           {
-            "data": [
-              true,
-              true,
-              true,
-              true,
-              true,
-              true,
-              true
-            ],
+            "data": [],
             "name": "isActive",
             "type": "Boolean"
           },
           {
-            "data": [
-              true,
-              true,
-              true,
-              true,
-              true,
-              true,
-              true
-            ],
+            "data": [],
             "name": "canSchedule",
             "type": "Boolean"
           },
           {
-            "data": [
-              true,
-              true,
-              true,
-              true,
-              true,
-              true,
-              true
-            ],
+            "data": [],
             "name": "canExecute",
             "type": "Boolean"
           },
           {
-            "data": [
-              "#123456",
-              "#123456",
-              "#123456",
-              "#123456",
-              "#123456",
-              "#123456",
-              "#123456"
-            ],
+            "data": [],
             "name": "statusColor",
             "type": "String"
           },
           {
-            "data": [
-              null,
-              null,
-              null,
-              null,
-              null,
-              null,
-              null
-            ],
+            "data": [],
             "name": "note",
             "type": "String"
           },
           {
-            "data": [
-              1002,
-              1002,
-              1002,
-              1002,
-              1002,
-              1002,
-              null
-            ],
+            "data": [],
             "name": "workOrderSourceId",
             "type": "Integer"
           },
           {
-            "data": [
-              "ERP_MQTT",
-              "ERP_MQTT",
-              "ERP_MQTT",
-              "ERP_MQTT",
-              "ERP_MQTT",
-              "ERP_MQTT",
-              null
-            ],
+            "data": [],
             "name": "workOrderSourceName",
             "type": "String"
           },
           {
-            "data": [
-              null,
-              null,
-              null,
-              null,
-              null,
-              null,
-              null
-            ],
+            "data": [],
             "name": "workOrderSourceImagePath",
             "type": "String"
           },
           {
-            "data": [
-              1,
-              1,
-              1,
-              1,
-              1,
-              1,
-              4
-            ],
+            "data": [],
             "name": "createdBy",
             "type": "Integer"
           },
           {
-            "data": [
-              "SYSTEM",
-              "SYSTEM",
-              "SYSTEM",
-              "SYSTEM",
-              "SYSTEM",
-              "SYSTEM",
-              "admin"
-            ],
+            "data": [],
             "name": "createdByUser",
             "type": "String"
           },
           {
-            "data": [
-              1797419562690,
-              1797419379253,
-              1797418563200,
-              1797418327490,
-              1797417410410,
-              1797348962300,
-              1797255989690
-            ],
+            "data": [],
             "name": "createdDate",
             "type": "Date"
           },
           {
-            "data": [
-              null,
-              null,
-              null,
-              null,
-              null,
-              null,
-              null
-            ],
+            "data": [],
             "name": "changedBy",
             "type": "Integer"
           },
           {
-            "data": [
-              null,
-              null,
-              null,
-              null,
-              null,
-              null,
-              null
-            ],
+            "data": [],
             "name": "changedByUser",
             "type": "String"
           },
           {
-            "data": [
-              null,
-              null,
-              null,
-              null,
-              null,
-              null,
-              null
-            ],
+            "data": [],
             "name": "changedDate",
             "type": "Date"
           }
