@@ -322,11 +322,16 @@ The running Gateway rewrites some bind-mounted files on every start/config
 apply — resource signatures and UUIDs, the Cirrus server config (re-encrypted
 password), tag-provider configs, translations, and Perspective session props
 (container IP). Those files will show as modified after every restart even
-though nothing meaningful changed. To keep the working tree clean on your
-machine, mark them `skip-worktree` once (local flag, not committed):
+though nothing meaningful changed.
+
+Do not hide them with `skip-worktree` flags: that makes `git status` lie
+while branch switches and pulls still block on the real files, and it
+silently hides intentional edits. Instead, stop the stack and discard the
+churn with plain `git restore` before switching branches, pulling, or
+committing:
 
 ```bash
-git update-index --skip-worktree \
+git restore -- \
   "services/ignition/config/resources/core/com.cirruslink.mqtt.engine.gateway/custom-namespace/ERP Receiving Confirmations/resource.json" \
   "services/ignition/config/resources/core/com.cirruslink.mqtt.engine.gateway/custom-namespace/ERP Receiving Orders/resource.json" \
   "services/ignition/config/resources/core/com.cirruslink.mqtt.engine.gateway/server/Chariot SCADA/config.json" \
@@ -341,10 +346,11 @@ git update-index --skip-worktree \
   "services/ignition/projects/kanoaCustomCore/com.inductiveautomation.perspective/views/training/receivingOrdersSchedule/resource.json"
 ```
 
-Undo with `git update-index --no-skip-worktree <files>` when you intentionally
-want to commit changes to them (e.g. the Cirrus server URL). View JSON content
-itself is not skip-worked — stop the Gateway before committing view edits so
-embedded dataset snapshots/thumbnails don’t drift mid-commit.
+If you intentionally changed one of these files (e.g. the Cirrus server URL),
+review its diff (`git diff -- <file>`) and commit only the meaningful hunks —
+the Gateway will rewrite signatures/UUIDs again on its next start. Stop the
+Gateway before committing view edits so embedded dataset
+snapshots/thumbnails don’t drift mid-commit.
 
 ## Environment variables
 
