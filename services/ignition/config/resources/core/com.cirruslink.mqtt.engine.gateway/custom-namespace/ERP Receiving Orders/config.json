@@ -1,0 +1,11 @@
+{
+  "charset": "UTF_8",
+  "disableAutoAddServerSets": false,
+  "jsonPayload": false,
+  "numbersAsFloats": false,
+  "qos1": true,
+  "rootFolder": "ERP/Receiving",
+  "subscription": "training-plant/erp/receiving/orders",
+  "tagName": "Orders",
+  "writableTags": false
+}

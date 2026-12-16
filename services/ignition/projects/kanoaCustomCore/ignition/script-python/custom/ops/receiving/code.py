@@ -1136,6 +1136,10 @@ def confirmOrderReceipt(workOrderId, tankAssetId, authUser):
 				return makeResult('CLOSE_FAILED', 'All lots are in %s, but order %s could not be closed. Click Confirm again or ask a supervisor.' %
 					(data['tankName'], data['orderNumber']), data)
 			data['closed'] = True
+			try:
+				custom.erp.mqtt.publishCompletionOnce(workOrderId)
+			except Exception, exc:
+				getLogger().error('COMP publish hook failed workOrderId=%s: %s' % (workOrderId, str(exc)))
 			getLogger().info('Confirm outcome workOrderId=%s tankAssetId=%s moved=%s alreadyInTank=%s status=SUCCESS' %
 				(workOrderId, tankAssetId, len(data['moved']), len(data['alreadyInTank'])))
 			alreadyText = ' (%s already there)' % len(data['alreadyInTank']) if data['alreadyInTank'] else ''

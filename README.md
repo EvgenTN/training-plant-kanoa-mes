@@ -13,7 +13,8 @@ starting point for your own implementation.
 | --- | --- | --- |
 | `db` | `mcr.microsoft.com/mssql/server:2022-latest` | SQL Server (Developer edition) |
 | `db-init` | `mcr.microsoft.com/mssql-tools:latest` | One-shot job that creates the application database on startup, then exits |
-| `kanoa` | `inductiveautomation/ignition:8.3.10` | Ignition gateway with the Embr Charts(6.0.1) and KanoaMES modules(1.15.11) |
+| `mosquitto` | `docker.io/library/eclipse-mosquitto:2.0.18` | Local, internal-only MQTT broker for the ERP receiving integration (auth on, no host port) |
+| `kanoa` | `inductiveautomation/ignition:8.3.10` | Ignition gateway with the Embr Charts(6.0.1), KanoaMES(1.15.11), and Cirrus Link MQTT Engine modules |
 
 ## Prerequisites
 
@@ -218,6 +219,103 @@ automatically apply the override — no extra flags needed. To run without it,
 remove the override path from `COMPOSE_FILE` (or unset it to fall back to just
 `docker-compose.yaml`).
 
+## MQTT ERP receiving integration (Stage 1)
+
+ERP receiving orders arrive as RECEIVESCHED Rowsets XML over MQTT and MES
+publishes completion confirmations back as RECEIVECONF XML. Transport is
+Cirrus Link MQTT Engine only (pinned module in `services/third-party-modules/`);
+no Paho or other MQTT client library is used. Stage 1 sends **COMP**
+confirmations only — no `STRT` messages are implemented or sent.
+
+Local development uses the internal-only `mosquitto` Compose service
+(`tcp://mosquitto:1883` from the `kanoa` container, auth on, TLS off). The
+broker password file is generated at container start from `.env` by
+`services/mosquitto/entrypoint.sh`; real credentials live only in the
+gitignored `.env` and are never committed. For non-local brokers set
+`MQTT_TLS_ENABLED=true` and the broker host/port accordingly.
+
+| Purpose | Env var | Default topic |
+| --- | --- | --- |
+| Inbound ERP orders (RECEIVESCHED) | `MQTT_TOPIC_ORDERS` | `training-plant/erp/receiving/orders` |
+| Outbound confirmations (RECEIVECONF COMP) | `MQTT_TOPIC_CONFIRMATIONS` | `training-plant/erp/receiving/confirmations` |
+| Dead-letter rejected inbound messages | `MQTT_TOPIC_DLQ` | `training-plant/erp/receiving/dlq` |
+
+QoS is 1 for subscribe and publish (`MQTT_QOS`); duplicate QoS 1 deliveries
+are handled idempotently (orders upsert by `RcvngOrderNum`; COMP is emitted
+once per order via `mqttCompPending`/`mqttCompSent` order metadata). Because
+the Cirrus scripting publish call can return success while its client is
+disconnected, every publish first probes broker reachability, and COMP is
+only marked sent after the payload is observed back on a loopback
+subscription to the confirmations topic (see below); unconfirmed publishes
+stay pending and are retried with the same `MessageID`.
+
+**Creating a test receiving order (local dev):**
+
+`tools/create-receiving-order.sh <order-number>` publishes the template in
+`specs/011-mqtt-erp-receiving/contracts/receivesched-template.xml` to the
+orders topic with the order number replaced by the argument:
+
+```bash
+./tools/create-receiving-order.sh TST_RCV_000004
+```
+
+Use a fresh order number on every run — reusing one logs
+`duplicate recognized` instead of creating a new order. All other values
+(material, quantity, unit) come from the template file as-is, so adjust the
+template copy first if you need different test data. Watch
+`podman logs -f training-plant-kanoa-mes_kanoa_1 | grep Inbound` (or
+`docker compose logs -f kanoa`) for the `Inbound outcome ... SUCCESS` line.
+
+**Cirrus Engine setup (version-controlled):**
+
+- Server `Chariot SCADA` → `tcp://mosquitto:1883`, server set `Default Set`:
+  `services/ignition/config/resources/core/com.cirruslink.mqtt.engine.gateway/server/Chariot SCADA/config.json`
+- Custom namespace `ERP Receiving Orders` (raw XML string tag, QoS 1):
+  `.../com.cirruslink.mqtt.engine.gateway/custom-namespace/ERP Receiving Orders/config.json`
+  mapped to `Default Set` under `.../namespace-server-set/ERP Receiving Orders-Default Set/config.json`.
+  With the default topic the payload lands on
+  `[MQTT Engine]ERP/Receiving/training-plant/erp/receiving/orders/Orders`
+  (root folder + full topic + tag name).
+- Custom namespace `ERP Receiving Confirmations` (loopback verification,
+  QoS 1, same layout under `ERP/Confirmations/`): subscribes to the
+  confirmations topic so published COMP payloads can be observed back before
+  `mqttCompSent` is set.
+- On the first retry-timer run after Gateway start,
+  `custom.erp.mqtt.applyBrokerConfiguration()` applies the broker
+  URL/credentials (fixed client ID, persistent session for QoS 1) and both
+  namespaces from the Gateway environment via
+  `system.cirruslink.engine.updateConfig(...)`, so `.env` stays the credential
+  source of truth.
+
+**Gateway hooks (version-controlled Gateway Event Scripts, thin wrappers only):**
+
+Gateway-level tag scripts cannot call project modules, so the hooks are
+project Gateway Event Scripts (plain `.py` resources in `kanoaCustomCore`):
+
+- Tag-change on `[MQTT Engine]ERP/Receiving/training-plant/erp/receiving/orders/Orders`
+  → `custom.erp.mqtt.handleInboundOrder(newValue.value)`
+  (`services/ignition/projects/kanoaCustomCore/ignition/tag-change/ERP Receiving Orders/onTagChange.py`).
+- Timer (60s, fixed delay) → `custom.erp.mqtt.retryPendingConfirmations()`
+  (`.../ignition/timer/ERP MQTT Confirmations Retry/handleTimerEvent.py`);
+  this also applies env broker configuration after each Gateway start.
+- Successful close in `custom.ops.receiving.confirmOrderReceipt` calls
+  `custom.erp.mqtt.publishCompletionOnce(workOrderId)`; the operator-visible
+  result is unchanged.
+
+All MES reads/writes go through `system.kanoa.*`; inbound line identifiers and
+COMP markers are Kanoa production order metadata.
+
+> [!NOTE] Local development runs on 2-hour trial licenses (KanoaMES and
+> MQTT Engine). When a trial expires, Kanoa functions start returning
+> `Kanoa Ops License Expired` instead of data; the integration now fails
+> those calls explicitly rather than misreading them. Restart the trial
+> from the Gateway web interface (or activate proper licenses) to continue.
+
+See
+[`specs/011-mqtt-erp-receiving/quickstart.md`](specs/011-mqtt-erp-receiving/quickstart.md)
+for end-to-end validation and [`specs/011-mqtt-erp-receiving/contracts/`](specs/011-mqtt-erp-receiving/contracts/)
+for the inbound/outbound XML and MQTT transport contracts.
+
 ## Environment variables
 
 | Variable | Description |
@@ -226,5 +324,12 @@ remove the override path from `COMPOSE_FILE` (or unset it to fall back to just
 | `DB_NAME` | Application database created on startup (default `kanoa`). |
 | `COMPOSE_PROJECT_NAME` | Docker Compose project name. |
 | `COMPOSE_FILE` | Compose files to load, including the local override. |
+| `MQTT_BROKER_HOST` / `MQTT_BROKER_PORT` | MQTT broker endpoint (local default `mosquitto:1883`). |
+| `MQTT_USERNAME` / `MQTT_PASSWORD` | MQTT credentials (**required**, `.env` only — never commit real values). |
+| `MQTT_TLS_ENABLED` | `false` for the local broker, `true` for non-local brokers. |
+| `MQTT_QOS` | MQTT quality of service (default `1`). |
+| `MQTT_SERVER_NAME` | Cirrus MQTT Engine server name (default `Chariot SCADA`). |
+| `MQTT_TOPIC_ORDERS` / `MQTT_TOPIC_CONFIRMATIONS` / `MQTT_TOPIC_DLQ` | Stage 1 topics (see MQTT section above). |
+| `MQTT_DLQ_ENABLED` / `MQTT_RETRY_INTERVAL_MS` | Dead-letter publishing toggle and COMP retry interval. |
 
 See `.env.example` for the full list and defaults.
